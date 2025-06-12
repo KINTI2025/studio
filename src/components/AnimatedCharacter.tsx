@@ -9,28 +9,28 @@ interface AnimatedCharacterProps {
 }
 
 const characterAssets: Record<'idle' | 'correct' | 'incorrect' | 'completed', { src: string; alt: string; dataAiHint: string; message: string }> = {
-  idle: { 
-    src: 'https://placehold.co/150x200.png', 
-    alt: 'Kunturín, tu guía Kichwa', 
-    dataAiHint: 'andean condor guide neutral',
+  idle: {
+    src: 'https://placehold.co/150x200.png',
+    alt: 'Kunturín, tu guía Kichwa con traje tradicional',
+    dataAiHint: 'andean warrior waving', // Hint for the provided image
     message: '¡Vamos a aprender!'
   },
-  correct: { 
-    src: 'https://placehold.co/150x200.png', 
-    alt: 'Kunturín celebrando', 
-    dataAiHint: 'andean condor guide happy',
+  correct: {
+    src: 'https://placehold.co/150x200.png',
+    alt: 'Kunturín celebrando tu respuesta correcta',
+    dataAiHint: 'andean warrior happy', // Hint for a happy version of the new character
     message: '¡Excelente! ¡Muy bien!'
   },
-  incorrect: { 
-    src: 'https://placehold.co/150x200.png', 
-    alt: 'Kunturín pensativo', 
-    dataAiHint: 'andean condor guide thinking',
+  incorrect: {
+    src: 'https://placehold.co/150x200.png',
+    alt: 'Kunturín pensativo ante una respuesta incorrecta',
+    dataAiHint: 'andean warrior thinking', // Hint for a thoughtful version of the new character
     message: 'Mmm, inténtalo de nuevo.'
   },
   completed: {
     src: 'https://placehold.co/150x200.png',
-    alt: 'Kunturín feliz por completar',
-    dataAiHint: 'andean condor guide joyful',
+    alt: 'Kunturín feliz por completar la lección',
+    dataAiHint: 'andean warrior celebrating', // Hint for a celebrating version of the new character
     message: '¡Felicidades! ¡Has completado la lección!'
   }
 };
@@ -44,7 +44,7 @@ export function AnimatedCharacter({ mood = 'idle', className }: AnimatedCharacte
   } else if (mood === 'incorrect') {
     moodTextColor = 'text-red-600 dark:text-red-400';
   } else if (mood === 'completed') {
-    moodTextColor = 'text-blue-600 dark:text-blue-400'; // Example color for completed
+    moodTextColor = 'text-blue-600 dark:text-blue-400';
   }
 
 
@@ -55,7 +55,7 @@ export function AnimatedCharacter({ mood = 'idle', className }: AnimatedCharacte
         alt={currentAsset.alt}
         width={150}
         height={200}
-        className="rounded-lg mb-4 object-cover"
+        className="rounded-lg mb-4 object-contain" // Changed to object-contain to better fit potentially different aspect ratios
         data-ai-hint={currentAsset.dataAiHint}
       />
       <p className={`font-semibold text-xl ${moodTextColor}`}>
