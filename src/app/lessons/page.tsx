@@ -45,7 +45,7 @@ export default function LessonsPage() {
                 <CardDescription className="text-base text-foreground/70 mb-4 flex-grow">{category.description}</CardDescription>
                 <Button asChild className="w-full mt-auto text-lg p-3 rounded-lg bg-primary hover:bg-primary/90">
                   <Link href={category.path}>
-                    Empezar a Aprender <ArrowRight className="ml-2 h-5 w-5" />
+                    Empezar Lección <ArrowRight className="ml-2 h-5 w-5" />
                   </Link>
                 </Button>
               </CardContent>

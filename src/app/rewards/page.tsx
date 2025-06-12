@@ -7,11 +7,11 @@ import Image from 'next/image';
 import { Progress } from '@/components/ui/progress';
 
 const rewards = [
-  { id: 'costume1', title: 'Traditional Poncho', type: 'Costume', unlocked: true, icon: 'https://placehold.co/100x100.png', dataAiHint: 'andean poncho textile' },
-  { id: 'song1', title: 'Kichwa Lullaby', type: 'Song', unlocked: true, icon: 'https://placehold.co/100x100.png', dataAiHint: 'music notes andean flute' },
-  { id: 'story1', title: 'The Condor and the Shepherdess', type: 'Story', unlocked: false, icon: 'https://placehold.co/100x100.png', dataAiHint: 'andean legend illustration' },
-  { id: 'game1', title: 'Bonus Memory Game', type: 'Extra Game', unlocked: false, icon: 'https://placehold.co/100x100.png', dataAiHint: 'game controller bonus' },
-  { id: 'costume2', title: 'Inti Raymi Outfit', type: 'Costume', unlocked: false, icon: 'https://placehold.co/100x100.png', dataAiHint: 'inti raymi costume' },
+  { id: 'costume1', title: 'Poncho Tradicional', type: 'Disfraz', unlocked: true, icon: 'https://placehold.co/100x100.png', dataAiHint: 'andean poncho textile' },
+  { id: 'song1', title: 'Canción de Cuna Kichwa', type: 'Canción', unlocked: true, icon: 'https://placehold.co/100x100.png', dataAiHint: 'music notes andean flute' },
+  { id: 'story1', title: 'El Cóndor y la Pastora', type: 'Cuento', unlocked: false, icon: 'https://placehold.co/100x100.png', dataAiHint: 'andean legend illustration' },
+  { id: 'game1', title: 'Juego de Memoria Extra', type: 'Juego Extra', unlocked: false, icon: 'https://placehold.co/100x100.png', dataAiHint: 'game controller bonus' },
+  { id: 'costume2', title: 'Traje de Inti Raymi', type: 'Disfraz', unlocked: false, icon: 'https://placehold.co/100x100.png', dataAiHint: 'inti raymi costume' },
 ];
 
 export default function RewardsPage() {
@@ -25,33 +25,33 @@ export default function RewardsPage() {
         <div className="flex justify-start mb-6">
           <Button asChild variant="outline" className="text-lg p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow">
             <Link href="/" className="flex items-center gap-2">
-              <HomeIcon className="h-5 w-5" /> Back to Home
+              <HomeIcon className="h-5 w-5" /> Volver al Inicio
             </Link>
           </Button>
         </div>
         <div className="text-center mb-12">
           <Award className="h-16 w-16 text-yellow-500 mx-auto mb-4" />
-          <h1 className="font-headline text-4xl md:text-5xl font-bold text-yellow-500 mb-2">Your Rewards</h1>
+          <h1 className="font-headline text-4xl md:text-5xl font-bold text-yellow-500 mb-2">Tus Recompensas</h1>
           <p className="text-lg md:text-xl text-foreground/80 max-w-2xl mx-auto">
-            See your achievements and unlock amazing items with your earnings!
+            ¡Mira tus logros y desbloquea artículos increíbles con tus ganancias!
           </p>
         </div>
 
         <Card className="mb-8 p-6 shadow-lg rounded-xl bg-secondary/30">
           <CardHeader>
-            <CardTitle className="font-headline text-3xl text-secondary-foreground text-center">Your Progress</CardTitle>
+            <CardTitle className="font-headline text-3xl text-secondary-foreground text-center">Tu Progreso</CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col md:flex-row justify-around items-center gap-6">
             <div className="text-center">
               <Star className="h-10 w-10 text-yellow-400 mx-auto mb-1" />
-              <p className="text-2xl font-bold text-secondary-foreground">{stars} Stars</p>
+              <p className="text-2xl font-bold text-secondary-foreground">{stars} Estrellas</p>
             </div>
             <div className="text-center">
-              <Gift className="h-10 w-10 text-primary mx-auto mb-1" /> {/* Using Gift for coins */}
-              <p className="text-2xl font-bold text-secondary-foreground">{coins} Coins</p>
+              <Gift className="h-10 w-10 text-primary mx-auto mb-1" /> {/* Usando Regalo para monedas */}
+              <p className="text-2xl font-bold text-secondary-foreground">{coins} Monedas</p>
             </div>
             <div className="w-full md:w-1/3">
-              <p className="text-center text-secondary-foreground mb-1">Overall Progress</p>
+              <p className="text-center text-secondary-foreground mb-1">Progreso General</p>
               <Progress value={60} className="h-4" />
             </div>
           </CardContent>
@@ -68,11 +68,11 @@ export default function RewardsPage() {
               <CardContent className="p-4 pt-0 mt-auto">
                 {reward.unlocked ? (
                   <Button variant="ghost" className="w-full text-green-600" disabled>
-                    <Unlock className="mr-2 h-4 w-4" /> Unlocked
+                    <Unlock className="mr-2 h-4 w-4" /> Desbloqueado
                   </Button>
                 ) : (
                   <Button variant="outline" className="w-full">
-                    <Lock className="mr-2 h-4 w-4" /> Unlock
+                    <Lock className="mr-2 h-4 w-4" /> Desbloquear
                   </Button>
                 )}
               </CardContent>

@@ -1,9 +1,9 @@
 import { SiteHeader } from '@/components/SiteHeader';
 import { KunturinMascot } from '@/components/KunturinMascot';
 import { NavButton } from '@/components/navigation/NavButton';
-import { BookOpen, Gamepad2, Star, Voicemail, Sparkles, HomeIcon } from 'lucide-react';
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
+import { BookOpen, Gamepad2, Star, Voicemail, Sparkles, HomeIcon } from 'lucide-react'; // Voicemail as placeholder for Pronunciation
+// import Link from 'next/link'; // Not used directly
+// import { Button } from '@/components/ui/button'; // Not used directly
 
 export default function HomePage() {
   return (
@@ -13,42 +13,42 @@ export default function HomePage() {
         <div className="flex flex-col items-center text-center mb-12">
           <KunturinMascot size={150} className="mb-6" />
           <h1 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-2">
-            ¡Allinllachu! Welcome to Kichwa Kuntur!
+            ¡Allinllachu! ¡Bienvenido a Kichwa Kuntur!
           </h1>
           <p className="text-lg md:text-xl text-foreground/80 max-w-2xl">
-            Kunturín is excited to guide you on your journey to learn Kichwa. Let's explore the wonders of Andean languages together!
+            Kunturín está emocionado de guiarte en tu viaje para aprender Kichwa. ¡Exploremos juntos las maravillas de las lenguas andinas!
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto">
           <NavButton href="/lessons" icon={<BookOpen />} className="bg-primary hover:bg-primary/90 text-primary-foreground">
-            Kichwa Lessons
+            Lecciones de Kichwa
           </NavButton>
           <NavButton href="/games" icon={<Gamepad2 />} className="bg-accent hover:bg-accent/90 text-accent-foreground">
-            Interactive Games
+            Juegos Interactivos
           </NavButton>
           <NavButton href="/rewards" icon={<Star />} className="bg-secondary hover:bg-secondary/90 text-secondary-foreground">
-            Rewards & Achievements
+            Recompensas y Logros
           </NavButton>
           <NavButton href="/pronunciation" icon={<Voicemail />} className="bg-orange-400 hover:bg-orange-500 text-white">
-            Pronunciation Guide
+            Guía de Pronunciación
           </NavButton>
           <NavButton href="/learning-path" icon={<Sparkles />} className="bg-teal-400 hover:bg-teal-500 text-white">
-            Personalized Path
+            Ruta Personalizada
           </NavButton>
            <NavButton href="/story-time" icon={<HomeIcon />} className="bg-purple-400 hover:bg-purple-500 text-white col-span-1 md:col-span-2 lg:col-span-1">
-            Story Time with Kunturín
+            Cuentos con Kunturín
           </NavButton>
         </div>
       </main>
       <footer className="py-6 text-center text-sm text-muted-foreground">
-        © {new Date().getFullYear()} Kichwa Kuntur. Let's learn and preserve our languages!
+        © {new Date().getFullYear()} Kichwa Kuntur. ¡Aprendamos y preservemos nuestras lenguas!
       </footer>
     </>
   );
 }
 
-// Placeholder for Story Time page if needed in future
+// Marcador de posición para la página de Cuentos si se necesita en el futuro
 // src/app/story-time/page.tsx
 /*
 import { SiteHeader } from '@/components/SiteHeader';
@@ -65,14 +65,14 @@ export default function StoryTimePage() {
         <div className="flex justify-start mb-6">
           <Button asChild variant="outline">
             <Link href="/" className="flex items-center gap-2">
-              <HomeIcon className="h-4 w-4" /> Back to Home
+              <HomeIcon className="h-4 w-4" /> Volver al Inicio
             </Link>
           </Button>
         </div>
-        <h1 className="font-headline text-4xl font-bold text-primary mb-8 text-center">Story Time with Kunturín</h1>
+        <h1 className="font-headline text-4xl font-bold text-primary mb-8 text-center">Cuentos con Kunturín</h1>
         <div className="text-center">
-          <Image src="https://placehold.co/600x400.png" alt="Story placeholder" width={600} height={400} className="mx-auto rounded-lg shadow-md mb-4" data-ai-hint="andean children story illustration" />
-          <p className="text-lg text-foreground/80">Kunturín has many exciting stories to share! Coming soon...</p>
+          <Image src="https://placehold.co/600x400.png" alt="Marcador de posición de cuento" width={600} height={400} className="mx-auto rounded-lg shadow-md mb-4" data-ai-hint="andean children story illustration" />
+          <p className="text-lg text-foreground/80">¡Kunturín tiene muchas historias emocionantes para compartir! Próximamente...</p>
         </div>
       </main>
     </>

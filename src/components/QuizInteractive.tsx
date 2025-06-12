@@ -6,7 +6,7 @@ import { generateQuizQuestions } from '@/lib/quizUtils';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
-import { CheckCircle, XCircle, ArrowRight } from 'lucide-react';
+import { CheckCircle, XCircle, ArrowRight, Lightbulb } from 'lucide-react';
 
 interface QuizInteractiveProps {
   lessonTitle: string;
@@ -24,8 +24,8 @@ export function QuizInteractive({ lessonTitle, vocabulary, setCharacterMood }: Q
 
   const totalQuestions = questions.length;
 
-  useEffect(() => {
-    const newQuestions = generateQuizQuestions(vocabulary);
+  const loadQuestions = useCallback(() => {
+    const newQuestions = generateQuizQuestions(vocabulary, 5); // Generar 5 preguntas, por ejemplo
     setQuestions(newQuestions);
     setCurrentQuestionIndex(0);
     setUserSelection(null);
@@ -35,7 +35,11 @@ export function QuizInteractive({ lessonTitle, vocabulary, setCharacterMood }: Q
     if (newQuestions.length > 0) {
       setCharacterMood('idle');
     }
-  }, [vocabulary, lessonTitle, setCharacterMood]);
+  }, [vocabulary, setCharacterMood]);
+
+  useEffect(() => {
+    loadQuestions();
+  }, [loadQuestions]);
 
   const currentQuestion = questions[currentQuestionIndex];
 
@@ -65,17 +69,16 @@ export function QuizInteractive({ lessonTitle, vocabulary, setCharacterMood }: Q
     } else {
       setCharacterMood('incorrect');
     }
-
-    // No hay botón de "Continuar", el avance es automático después del feedback
-    // setTimeout(advanceToNextStep, isCorrect ? 1500 : 3000); // Más tiempo para ver el error y la corrección
-  }, [showFeedback, currentQuestion, setCharacterMood, advanceToNextStep]);
+  }, [showFeedback, currentQuestion, setCharacterMood]);
 
 
   if (totalQuestions === 0 && vocabulary.length > 0) {
     return (
       <Card className="shadow-xl rounded-xl">
         <CardHeader>
-          <CardTitle className="font-headline text-2xl text-primary">Cargando Lección...</CardTitle>
+          <CardTitle className="font-headline text-2xl text-primary flex items-center">
+             <Lightbulb className="h-8 w-8 mr-3 text-accent" /> ¡Practica con Kunturín!
+          </CardTitle>
         </CardHeader>
         <CardContent>
           <p>Kunturín está preparando las preguntas...</p>
@@ -98,18 +101,7 @@ export function QuizInteractive({ lessonTitle, vocabulary, setCharacterMood }: Q
           <p className="text-sm text-green-600 dark:text-green-400">¡Sigue practicando para mejorar!</p>
         </CardContent>
         <CardFooter>
-            <Button onClick={() => { // Lógica para reiniciar o volver
-                const newQuestions = generateQuizQuestions(vocabulary);
-                setQuestions(newQuestions);
-                setCurrentQuestionIndex(0);
-                setUserSelection(null);
-                setShowFeedback(false);
-                setScore(0);
-                setIsLessonCompleted(false);
-                if (newQuestions.length > 0) {
-                  setCharacterMood('idle');
-                }
-            }} className="w-full text-lg p-3">
+            <Button onClick={loadQuestions} className="w-full text-lg p-3">
                 Practicar de Nuevo
             </Button>
         </CardFooter>
@@ -118,11 +110,12 @@ export function QuizInteractive({ lessonTitle, vocabulary, setCharacterMood }: Q
   }
 
   if (!currentQuestion) {
-     // Esto puede pasar brevemente si vocabulary está vacío o si questions no se ha poblado
     return (
       <Card className="shadow-xl rounded-xl">
         <CardHeader>
-          <CardTitle className="font-headline text-2xl text-primary">Lección no disponible</CardTitle>
+          <CardTitle className="font-headline text-2xl text-primary flex items-center">
+            <Lightbulb className="h-8 w-8 mr-3 text-accent" /> Lección no disponible
+            </CardTitle>
         </CardHeader>
         <CardContent>
           <p>No hay preguntas para esta lección en este momento.</p>
@@ -131,14 +124,14 @@ export function QuizInteractive({ lessonTitle, vocabulary, setCharacterMood }: Q
     );
   }
   
-  const progressPercentage = totalQuestions > 0 ? ((currentQuestionIndex +1) / totalQuestions) * 100 : 0;
+  const progressPercentage = totalQuestions > 0 ? ((currentQuestionIndex + 1) / totalQuestions) * 100 : 0;
 
   return (
     <Card className="shadow-xl rounded-xl">
       <CardHeader>
         <div className="flex justify-between items-center mb-2">
-          <CardTitle className="font-headline text-2xl text-primary">
-            Pregunta {currentQuestionIndex + 1}
+          <CardTitle className="font-headline text-2xl text-primary flex items-center">
+             <Lightbulb className="h-8 w-8 mr-3 text-accent" /> Pregunta {currentQuestionIndex + 1}
           </CardTitle>
           <div className="text-sm text-muted-foreground">
             {currentQuestionIndex + 1} / {totalQuestions}
@@ -167,10 +160,10 @@ export function QuizInteractive({ lessonTitle, vocabulary, setCharacterMood }: Q
                 icon = <XCircle className="mr-2 h-5 w-5" />;
               }
             } else if (isCorrectOption) {
-              buttonClasses += " bg-green-100 dark:bg-green-800/30 border-green-500 text-green-700 dark:text-green-400";
-              // No icon for non-selected correct answer to avoid confusion, or a subtle one
+              // Sutilmente resalta la opción correcta si el usuario eligió incorrectamente
+              buttonClasses += " border-green-500 ring-2 ring-green-300";
             } else {
-                 buttonClasses += " opacity-70 cursor-not-allowed"; // Opciones no seleccionadas y no correctas
+                 buttonClasses += " opacity-60 cursor-not-allowed"; 
             }
           } else {
              buttonClasses += " hover:bg-primary/10 dark:hover:bg-primary/20";
@@ -192,8 +185,13 @@ export function QuizInteractive({ lessonTitle, vocabulary, setCharacterMood }: Q
         })}
       </CardContent>
       {showFeedback && (
-         <CardFooter>
-            <Button onClick={advanceToNextStep} className="w-full text-lg p-3 bg-primary hover:bg-primary/90 mt-4">
+         <CardFooter className="flex-col items-stretch gap-2">
+            {!userSelection?.isCorrect && currentQuestion.correctAnswer && (
+              <div className="p-3 bg-yellow-100 dark:bg-yellow-900/30 border border-yellow-300 dark:border-yellow-700 rounded-md text-sm text-yellow-700 dark:text-yellow-300">
+                Respuesta correcta: <strong>{currentQuestion.correctAnswer.kichwa}</strong> ({currentQuestion.correctAnswer.meaning})
+              </div>
+            )}
+            <Button onClick={advanceToNextStep} className="w-full text-lg p-3 bg-primary hover:bg-primary/90">
                 {currentQuestionIndex < totalQuestions - 1 ? 'Siguiente' : 'Finalizar Lección'} <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
          </CardFooter>
@@ -201,4 +199,3 @@ export function QuizInteractive({ lessonTitle, vocabulary, setCharacterMood }: Q
     </Card>
   );
 }
-

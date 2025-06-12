@@ -2,14 +2,16 @@
 "use client";
 import { useState } from 'react';
 import { SiteHeader } from '@/components/SiteHeader';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { HomeIcon, BookOpen, PlayCircle, Lightbulb, CheckCircle, XCircle } from 'lucide-react';
-import { AnimatedCharacter } from '@/components/AnimatedCharacter'; // Importar el nuevo componente
+import { HomeIcon, BookOpen, PlayCircle } from 'lucide-react';
+import { AnimatedCharacter } from '@/components/AnimatedCharacter';
+import type { LessonWord } from '@/components/QuizQuestion';
+import { QuizInteractive } from '@/components/QuizInteractive';
 
 const lessonTitle = "🌞 Saludos y frases básicas";
-const words = [
+const vocabulary: LessonWord[] = [
   { kichwa: 'Alli puncha', meaning: 'Buen día', audioSrc: '/audio/placeholder.mp3' },
   { kichwa: 'Alli chishi', meaning: 'Buenas tardes', audioSrc: '/audio/placeholder.mp3' },
   { kichwa: 'Alli tuta', meaning: 'Buenas noches', audioSrc: '/audio/placeholder.mp3' },
@@ -28,20 +30,10 @@ const words = [
 ];
 
 export default function LessonGreetingsPage() {
-  const [characterMood, setCharacterMood] = useState<'idle' | 'correct' | 'incorrect'>('idle');
+  const [characterMood, setCharacterMood] = useState<'idle' | 'correct' | 'incorrect' | 'completed'>('idle');
 
   const playAudio = (src: string) => {
     alert(`Reproduciendo audio desde: ${src} (Marcador de posición)`);
-  };
-
-  const handleSimulateCorrect = () => {
-    setCharacterMood('correct');
-    setTimeout(() => setCharacterMood('idle'), 3000); // Volver a idle después de 3 segundos
-  };
-
-  const handleSimulateIncorrect = () => {
-    setCharacterMood('incorrect');
-    setTimeout(() => setCharacterMood('idle'), 3000); // Volver a idle después de 3 segundos
   };
 
   return (
@@ -67,47 +59,16 @@ export default function LessonGreetingsPage() {
           </p>
         </div>
 
-        {/* Sección Interactiva con Kunturín */}
-        <Card className="mb-12 shadow-xl rounded-xl bg-secondary/20">
-          <CardHeader>
-            <CardTitle className="font-headline text-3xl text-accent flex items-center justify-center">
-              <Lightbulb className="h-8 w-8 mr-3 text-accent" /> ¡Practica con Kunturín!
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-col md:flex-row items-center md:items-start gap-8 p-6">
-            <AnimatedCharacter mood={characterMood} className="w-full md:w-1/3" />
-            <div className="flex-1 space-y-6">
-              <p className="text-lg text-foreground/90">
-                Kunturín te ayudará a practicar. Aquí aparecerían preguntas interactivas.
-              </p>
-              <div className="p-4 border rounded-lg bg-background shadow-sm">
-                <p className="font-semibold text-xl mb-3 text-primary">Pregunta de ejemplo:</p>
-                <p className="text-lg mb-4">¿Qué significa "Alli puncha"?</p>
-                <div className="space-y-2">
-                  <Button variant="outline" className="w-full justify-start text-left p-3 text-base">A) Buenas noches</Button>
-                  <Button variant="outline" className="w-full justify-start text-left p-3 text-base">B) Buen día</Button>
-                  <Button variant="outline" className="w-full justify-start text-left p-3 text-base">C) Gracias</Button>
-                </div>
-              </div>
-              <div className="flex flex-col sm:flex-row gap-4 mt-4">
-                <Button onClick={handleSimulateCorrect} className="w-full bg-green-500 hover:bg-green-600 text-white text-lg p-3 rounded-lg">
-                  <CheckCircle className="mr-2 h-5 w-5" /> Simular Respuesta Correcta
-                </Button>
-                <Button onClick={handleSimulateIncorrect} className="w-full bg-red-500 hover:bg-red-600 text-white text-lg p-3 rounded-lg">
-                  <XCircle className="mr-2 h-5 w-5" /> Simular Respuesta Incorrecta
-                </Button>
-              </div>
-               <p className="text-sm text-muted-foreground text-center mt-4">
-                (Estos botones son para demostrar la reacción de Kunturín. En una versión completa, la reacción sería automática según tu respuesta al cuestionario.)
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Lista de Vocabulario */}
-        <h2 className="font-headline text-3xl font-bold text-primary mb-6 text-center">Vocabulario de la Lección</h2>
+        <div className="flex flex-col md:flex-row items-start gap-8 p-6">
+          <AnimatedCharacter mood={characterMood} className="w-full md:w-1/3 sticky top-24" />
+          <div className="flex-1 space-y-6">
+            <QuizInteractive lessonTitle={lessonTitle} vocabulary={vocabulary} setCharacterMood={setCharacterMood} />
+          </div>
+        </div>
+        
+        <h2 className="font-headline text-3xl font-bold text-primary mt-12 mb-6 text-center">Vocabulario de la Lección</h2>
         <div className="space-y-4 max-w-2xl mx-auto">
-          {words.map((item, index) => (
+          {vocabulary.map((item, index) => (
             <Card key={index} className="shadow-md hover:shadow-lg transition-shadow duration-300 rounded-xl">
               <CardContent className="p-4 flex items-center justify-between">
                 <div>

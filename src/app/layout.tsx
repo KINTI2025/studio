@@ -11,8 +11,8 @@ const ptSans = PT_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'Kichwa Kuntur - Learn Kichwa!',
-  description: 'An interactive app to learn Kichwa and other ancestral languages of Ecuador.',
+  title: 'Kichwa Kuntur - ¡Aprende Kichwa!',
+  description: 'Una aplicación interactiva para aprender Kichwa y otras lenguas ancestrales de Ecuador.',
 };
 
 export default function RootLayout({
@@ -23,7 +23,7 @@ export default function RootLayout({
   return (
     <html lang="es" suppressHydrationWarning>
       <head>
-        {/* Favicon links can be added here if provided */}
+        {/* Los enlaces de Favicon se pueden agregar aquí si se proporcionan */}
       </head>
       <body className={cn("font-body antialiased", ptSans.variable)}>
         <div className="min-h-screen flex flex-col">

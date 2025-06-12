@@ -4,11 +4,11 @@
 import Image from 'next/image';
 
 interface AnimatedCharacterProps {
-  mood?: 'idle' | 'correct' | 'incorrect';
+  mood?: 'idle' | 'correct' | 'incorrect' | 'completed';
   className?: string;
 }
 
-const characterAssets: Record<'idle' | 'correct' | 'incorrect', { src: string; alt: string; dataAiHint: string; message: string }> = {
+const characterAssets: Record<'idle' | 'correct' | 'incorrect' | 'completed', { src: string; alt: string; dataAiHint: string; message: string }> = {
   idle: { 
     src: 'https://placehold.co/150x200.png', 
     alt: 'Kunturín, tu guía Kichwa', 
@@ -27,10 +27,26 @@ const characterAssets: Record<'idle' | 'correct' | 'incorrect', { src: string; a
     dataAiHint: 'andean condor guide thinking',
     message: 'Mmm, inténtalo de nuevo.'
   },
+  completed: {
+    src: 'https://placehold.co/150x200.png',
+    alt: 'Kunturín feliz por completar',
+    dataAiHint: 'andean condor guide joyful',
+    message: '¡Felicidades! ¡Has completado la lección!'
+  }
 };
 
 export function AnimatedCharacter({ mood = 'idle', className }: AnimatedCharacterProps) {
   const currentAsset = characterAssets[mood] || characterAssets.idle;
+
+  let moodTextColor = 'text-foreground';
+  if (mood === 'correct') {
+    moodTextColor = 'text-green-600 dark:text-green-400';
+  } else if (mood === 'incorrect') {
+    moodTextColor = 'text-red-600 dark:text-red-400';
+  } else if (mood === 'completed') {
+    moodTextColor = 'text-blue-600 dark:text-blue-400'; // Example color for completed
+  }
+
 
   return (
     <div className={`flex flex-col items-center text-center p-4 rounded-xl shadow-lg bg-card ${className}`}>
@@ -42,7 +58,7 @@ export function AnimatedCharacter({ mood = 'idle', className }: AnimatedCharacte
         className="rounded-lg mb-4 object-cover"
         data-ai-hint={currentAsset.dataAiHint}
       />
-      <p className={`font-semibold text-xl ${mood === 'correct' ? 'text-green-600 dark:text-green-400' : mood === 'incorrect' ? 'text-red-600 dark:text-red-400' : 'text-foreground'}`}>
+      <p className={`font-semibold text-xl ${moodTextColor}`}>
         {currentAsset.message}
       </p>
     </div>

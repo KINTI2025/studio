@@ -13,9 +13,9 @@ import { useToast } from "@/hooks/use-toast";
 
 export function LearningPathForm() {
   const [studentId, setStudentId] = useState('');
-  const [testScores, setTestScores] = useState('{\n  "Lesson 1: Greetings": 75,\n  "Lesson 2: Numbers": 60,\n  "Lesson 3: Animals": 85\n}');
-  const [engagementLevels, setEngagementLevels] = useState('{\n  "Lesson 1: Greetings": 0.8,\n  "Lesson 2: Numbers": 0.5,\n  "Lesson 3: Animals": 0.9\n}');
-  const [learningGoals, setLearningGoals] = useState('Improve conversational Kichwa,\nLearn about Andean animals');
+  const [testScores, setTestScores] = useState('{\n  "Lección 1: Saludos": 75,\n  "Lección 2: Números": 60,\n  "Lección 3: Animales": 85\n}');
+  const [engagementLevels, setEngagementLevels] = useState('{\n  "Lección 1: Saludos": 0.8,\n  "Lección 2: Números": 0.5,\n  "Lección 3: Animales": 0.9\n}');
+  const [learningGoals, setLearningGoals] = useState('Mejorar Kichwa conversacional,\nAprender sobre animales andinos');
   
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -35,11 +35,11 @@ export function LearningPathForm() {
       parsedTestScores = JSON.parse(testScores);
       parsedEngagementLevels = JSON.parse(engagementLevels);
     } catch (e) {
-      setError("Invalid JSON format for Test Scores or Engagement Levels. Please check the examples and try again.");
+      setError("Formato JSON inválido para Puntajes de Pruebas o Niveles de Participación. Por favor, revisa los ejemplos e inténtalo de nuevo.");
       setIsLoading(false);
       toast({
-        title: "Input Error",
-        description: "Please check the format of your scores and engagement levels.",
+        title: "Error de Entrada",
+        description: "Por favor, revisa el formato de tus puntajes y niveles de participación.",
         variant: "destructive",
       });
       return;
@@ -58,18 +58,18 @@ export function LearningPathForm() {
       const result = await generatePersonalizedLearningPath(input);
       setLearningPath(result);
       toast({
-        title: "Learning Path Generated!",
-        description: "Kunturín has prepared a special path for you.",
+        title: "¡Ruta de Aprendizaje Generada!",
+        description: "Kunturín ha preparado una ruta especial para ti.",
         variant: "default",
-        className: "bg-green-500 text-white", // Custom toast for success
+        className: "bg-green-500 text-white", 
       });
     } catch (e) {
       console.error(e);
-      const errorMessage = e instanceof Error ? e.message : "An unknown error occurred.";
-      setError(`Failed to generate learning path: ${errorMessage}`);
+      const errorMessage = e instanceof Error ? e.message : "Ocurrió un error desconocido.";
+      setError(`Error al generar la ruta de aprendizaje: ${errorMessage}`);
       toast({
-        title: "Error Generating Path",
-        description: "Something went wrong. Kunturín is looking into it!",
+        title: "Error al Generar la Ruta",
+        description: "Algo salió mal. ¡Kunturín lo está revisando!",
         variant: "destructive",
       });
     } finally {
@@ -83,57 +83,57 @@ export function LearningPathForm() {
         <form onSubmit={handleSubmit}>
           <CardHeader>
             <CardTitle className="font-headline text-3xl text-primary flex items-center">
-              <Sparkles className="h-8 w-8 mr-3 text-primary" /> Create Your Personalized Learning Path
+              <Sparkles className="h-8 w-8 mr-3 text-primary" /> Crea Tu Ruta de Aprendizaje Personalizada
             </CardTitle>
             <CardDescription className="text-md">
-              Tell Kunturín about your progress, and get a custom plan to master Kichwa!
+              ¡Cuéntale a Kunturín sobre tu progreso y obtén un plan personalizado para dominar el Kichwa!
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             <div>
-              <Label htmlFor="studentId" className="text-lg font-medium">Student Name / ID</Label>
+              <Label htmlFor="studentId" className="text-lg font-medium">Nombre / ID del Estudiante</Label>
               <Input 
                 id="studentId" 
                 value={studentId} 
                 onChange={(e) => setStudentId(e.target.value)} 
-                placeholder="E.g., Inti, Pacha_01" 
+                placeholder="Ej: Inti, Pacha_01" 
                 required 
                 className="mt-1 text-base p-3 rounded-lg"
               />
             </div>
             <div>
-              <Label htmlFor="testScores" className="text-lg font-medium">Test Scores (JSON format)</Label>
+              <Label htmlFor="testScores" className="text-lg font-medium">Puntajes de Pruebas (formato JSON)</Label>
               <Textarea 
                 id="testScores" 
                 value={testScores} 
                 onChange={(e) => setTestScores(e.target.value)} 
                 rows={5}
-                placeholder='Example: {"Lesson 1: Greetings": 80, "Lesson 2: Numbers": 65}' 
+                placeholder='Ejemplo: {"Lección 1: Saludos": 80, "Lección 2: Números": 65}' 
                 required 
                 className="mt-1 font-code text-sm p-3 rounded-lg"
               />
-              <p className="text-xs text-muted-foreground mt-1">Enter lesson names and scores (0-100). Example: {`{"Greetings": 90, "Animals": 75}`}</p>
+              <p className="text-xs text-muted-foreground mt-1">Ingresa nombres de lecciones y puntajes (0-100). Ejemplo: {`{"Saludos": 90, "Animales": 75}`}</p>
             </div>
             <div>
-              <Label htmlFor="engagementLevels" className="text-lg font-medium">Engagement Levels (JSON format)</Label>
+              <Label htmlFor="engagementLevels" className="text-lg font-medium">Niveles de Participación (formato JSON)</Label>
               <Textarea 
                 id="engagementLevels" 
                 value={engagementLevels} 
                 onChange={(e) => setEngagementLevels(e.target.value)} 
                 rows={5}
-                placeholder='Example: {"Lesson 1: Greetings": 0.9, "Lesson 2: Numbers": 0.7}' 
+                placeholder='Ejemplo: {"Lección 1: Saludos": 0.9, "Lección 2: Números": 0.7}' 
                 required 
                 className="mt-1 font-code text-sm p-3 rounded-lg"
               />
-              <p className="text-xs text-muted-foreground mt-1">Enter lesson names and engagement (0.0-1.0). Example: {`{"Greetings": 0.8, "Animals": 0.6}`}</p>
+              <p className="text-xs text-muted-foreground mt-1">Ingresa nombres de lecciones y participación (0.0-1.0). Ejemplo: {`{"Saludos": 0.8, "Animales": 0.6}`}</p>
             </div>
             <div>
-              <Label htmlFor="learningGoals" className="text-lg font-medium">Learning Goals (optional, comma-separated)</Label>
+              <Label htmlFor="learningGoals" className="text-lg font-medium">Metas de Aprendizaje (opcional, separado por comas)</Label>
               <Input 
                 id="learningGoals" 
                 value={learningGoals} 
                 onChange={(e) => setLearningGoals(e.target.value)} 
-                placeholder="E.g., Understand basic conversations, Learn about nature" 
+                placeholder="Ej: Entender conversaciones básicas, Aprender sobre la naturaleza" 
                 className="mt-1 text-base p-3 rounded-lg"
               />
             </div>
@@ -142,11 +142,11 @@ export function LearningPathForm() {
             <Button type="submit" disabled={isLoading} className="w-full text-lg p-6 rounded-lg bg-primary hover:bg-primary/90">
               {isLoading ? (
                 <>
-                  <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Generating...
+                  <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Generando...
                 </>
               ) : (
                 <>
-                  <Sparkles className="mr-2 h-5 w-5" /> Generate My Path!
+                  <Sparkles className="mr-2 h-5 w-5" /> ¡Generar Mi Ruta!
                 </>
               )}
             </Button>
@@ -166,31 +166,31 @@ export function LearningPathForm() {
         <Card className="shadow-xl rounded-xl bg-green-50 dark:bg-green-900/30 border-green-500">
           <CardHeader>
             <CardTitle className="font-headline text-3xl text-green-700 dark:text-green-400 flex items-center">
-              <CheckCircle className="h-8 w-8 mr-3" /> Your Personalized Path is Ready!
+              <CheckCircle className="h-8 w-8 mr-3" /> ¡Tu Ruta Personalizada está Lista!
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-6 text-lg">
             <div>
-              <h3 className="font-semibold text-xl text-green-600 dark:text-green-300 mb-2 flex items-center"><Lightbulb className="h-6 w-6 mr-2 text-yellow-500" />Next Lessons to Focus On:</h3>
+              <h3 className="font-semibold text-xl text-green-600 dark:text-green-300 mb-2 flex items-center"><Lightbulb className="h-6 w-6 mr-2 text-yellow-500" />Próximas Lecciones en las que Enfocarse:</h3>
               <ul className="list-disc list-inside space-y-1 pl-4 text-foreground/90">
                 {learningPath.nextLessons.map((lesson, index) => <li key={index}>{lesson}</li>)}
               </ul>
             </div>
             <div>
-              <h3 className="font-semibold text-xl text-green-600 dark:text-green-300 mb-2 flex items-center"><Lightbulb className="h-6 w-6 mr-2 text-yellow-500" />Areas for Improvement:</h3>
+              <h3 className="font-semibold text-xl text-green-600 dark:text-green-300 mb-2 flex items-center"><Lightbulb className="h-6 w-6 mr-2 text-yellow-500" />Áreas de Mejora:</h3>
               <ul className="list-disc list-inside space-y-1 pl-4 text-foreground/90">
                 {learningPath.focusAreas.map((area, index) => <li key={index}>{area}</li>)}
               </ul>
             </div>
             <div>
-              <h3 className="font-semibold text-xl text-green-600 dark:text-green-300 mb-2 flex items-center"><Lightbulb className="h-6 w-6 mr-2 text-yellow-500" />Suggested Activities:</h3>
+              <h3 className="font-semibold text-xl text-green-600 dark:text-green-300 mb-2 flex items-center"><Lightbulb className="h-6 w-6 mr-2 text-yellow-500" />Actividades Sugeridas:</h3>
               <ul className="list-disc list-inside space-y-1 pl-4 text-foreground/90">
                 {learningPath.suggestedActivities.map((activity, index) => <li key={index}>{activity}</li>)}
               </ul>
             </div>
           </CardContent>
           <CardFooter>
-            <p className="text-sm text-green-600 dark:text-green-400">Kunturín wishes you happy learning! Keep up the great work!</p>
+            <p className="text-sm text-green-600 dark:text-green-400">¡Kunturín te desea un feliz aprendizaje! ¡Sigue con el gran trabajo!</p>
           </CardFooter>
         </Card>
       )}
