@@ -3,6 +3,7 @@ import { PT_Sans } from 'next/font/google';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { cn } from '@/lib/utils';
+import { AuthProvider } from '@/context/AuthContext';
 
 const ptSans = PT_Sans({
   subsets: ['latin'],
@@ -26,10 +27,12 @@ export default function RootLayout({
         {/* Los enlaces de Favicon se pueden agregar aquí si se proporcionan */}
       </head>
       <body className={cn("font-body antialiased", ptSans.variable)}>
-        <div className="min-h-screen flex flex-col">
-          {children}
-        </div>
-        <Toaster />
+        <AuthProvider>
+          <div className="min-h-screen flex flex-col">
+            {children}
+          </div>
+          <Toaster />
+        </AuthProvider>
       </body>
     </html>
   );

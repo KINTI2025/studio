@@ -1,7 +1,35 @@
+"use client";
+
 import Link from 'next/link';
-import { Bird } from 'lucide-react'; // Placeholder for Kunturín icon
+import { Bird, LogOut, UserCircle } from 'lucide-react';
+import { useAuth } from '@/context/AuthContext';
+import { auth } from '@/lib/firebase';
+import { signOut } from 'firebase/auth';
+import { Button } from './ui/button';
+import { useRouter } from 'next/navigation';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export function SiteHeader() {
+  const { user, loading } = useAuth();
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+      router.push('/'); // O a la página de login
+    } catch (error) {
+      console.error("Error al cerrar sesión:", error);
+      // Podrías mostrar un toast de error aquí
+    }
+  };
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 max-w-screen-2xl items-center justify-between">
@@ -9,7 +37,40 @@ export function SiteHeader() {
           <Bird className="h-8 w-8 text-primary" data-ai-hint="condor logo" />
           <span className="font-headline text-2xl font-bold text-primary">Kichwa Kuntur</span>
         </Link>
-        {/* Navigation items can be added here if needed */}
+        <nav className="flex items-center space-x-2">
+          {loading ? (
+            <div className="h-8 w-20 animate-pulse bg-muted rounded-md"></div>
+          ) : user ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className="flex items-center gap-2 px-3">
+                  <UserCircle className="h-6 w-6" />
+                  <span className="hidden sm:inline">{user.email}</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuLabel>Mi Cuenta</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                {/* <DropdownMenuItem onClick={() => router.push('/profile')}>Perfil</DropdownMenuItem> */}
+                {/* <DropdownMenuItem onClick={() => router.push('/settings')}>Configuración</DropdownMenuItem> */}
+                {/* <DropdownMenuSeparator /> */}
+                <DropdownMenuItem onClick={handleLogout} className="text-red-600 focus:text-red-700 focus:bg-red-50">
+                  <LogOut className="mr-2 h-4 w-4" />
+                  Cerrar Sesión
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <>
+              <Button variant="ghost" asChild>
+                <Link href="/login">Iniciar Sesión</Link>
+              </Button>
+              <Button asChild>
+                <Link href="/signup">Registrarse</Link>
+              </Button>
+            </>
+          )}
+        </nav>
       </div>
     </header>
   );

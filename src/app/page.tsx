@@ -1,11 +1,14 @@
+"use client"; // Necesario para useAuth y KunturinMascot que podría tener lógica de cliente
 import { SiteHeader } from '@/components/SiteHeader';
 import { KunturinMascot } from '@/components/KunturinMascot';
 import { NavButton } from '@/components/navigation/NavButton';
-import { BookOpen, Gamepad2, Star, Voicemail, Sparkles, HomeIcon } from 'lucide-react'; // Voicemail as placeholder for Pronunciation
-// import Link from 'next/link'; // Not used directly
-// import { Button } from '@/components/ui/button'; // Not used directly
+import { BookOpen, Gamepad2, Star, Voicemail, Sparkles, HomeIcon, UserCircle, LogIn } from 'lucide-react';
+import { useAuth } from '@/context/AuthContext';
+
 
 export default function HomePage() {
+  const { user, loading } = useAuth();
+
   return (
     <>
       <SiteHeader />
@@ -36,9 +39,15 @@ export default function HomePage() {
           <NavButton href="/learning-path" icon={<Sparkles />} className="bg-teal-400 hover:bg-teal-500 text-white">
             Ruta Personalizada
           </NavButton>
-           <NavButton href="/story-time" icon={<HomeIcon />} className="bg-purple-400 hover:bg-purple-500 text-white col-span-1 md:col-span-2 lg:col-span-1">
+          <NavButton href="/story-time" icon={<HomeIcon />} className="bg-purple-400 hover:bg-purple-500 text-white col-span-1 md:col-span-2 lg:col-span-1">
             Cuentos con Kunturín
           </NavButton>
+
+          {!loading && !user && (
+             <NavButton href="/login" icon={<LogIn />} className="bg-green-500 hover:bg-green-600 text-white md:col-start-2 lg:col-start-auto">
+                ¡Únete o Inicia Sesión!
+            </NavButton>
+          )}
         </div>
       </main>
       <footer className="py-6 text-center text-sm text-muted-foreground">

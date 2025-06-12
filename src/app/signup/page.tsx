@@ -1,0 +1,99 @@
+"use client";
+
+import { useState } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useForm, type SubmitHandler } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import { createUserWithEmailAndPassword } from 'firebase/auth';
+import { auth } from '@/lib/firebase';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { SiteHeader } from '@/components/SiteHeader';
+import { useToast } from "@/hooks/use-toast";
+import { Loader2, UserPlus } from 'lucide-react';
+
+const signupSchema = z.object({
+  email: z.string().email({ message: "Por favor, ingresa un correo electrónico válido." }),
+  password: z.string().min(6, { message: "La contraseña debe tener al menos 6 caracteres." }),
+});
+
+type SignupFormValues = z.infer<typeof signupSchema>;
+
+export default function SignupPage() {
+  const router = useRouter();
+  const { toast } = useToast();
+  const [isLoading, setIsLoading] = useState(false);
+  const { register, handleSubmit, formState: { errors } } = useForm<SignupFormValues>({
+    resolver: zodResolver(signupSchema),
+  });
+
+  const onSubmit: SubmitHandler<SignupFormValues> = async (data) => {
+    setIsLoading(true);
+    try {
+      await createUserWithEmailAndPassword(auth, data.email, data.password);
+      toast({
+        title: "¡Cuenta Creada!",
+        description: "Tu cuenta ha sido creada exitosamente. Serás redirigido.",
+        className: "bg-green-500 text-white",
+      });
+      router.push('/'); // Redirige a la página principal después del registro
+    } catch (error: any) {
+      let errorMessage = "Ocurrió un error al crear la cuenta.";
+      if (error.code === 'auth/email-already-in-use') {
+        errorMessage = "Este correo electrónico ya está en uso. Intenta iniciar sesión.";
+      }
+      console.error("Error en el registro:", error);
+      toast({
+        title: "Error en el Registro",
+        description: errorMessage,
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <>
+      <SiteHeader />
+      <main className="flex-1 container mx-auto px-4 py-8 flex flex-col items-center justify-center">
+        <Card className="w-full max-w-md shadow-xl rounded-xl">
+          <CardHeader className="text-center">
+            <UserPlus className="h-12 w-12 mx-auto text-primary mb-3" />
+            <CardTitle className="font-headline text-3xl text-primary">Crear Cuenta</CardTitle>
+            <CardDescription>Únete a Kichwa Kuntur para guardar tu progreso.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+              <div className="space-y-2">
+                <Label htmlFor="email">Correo Electrónico</Label>
+                <Input id="email" type="email" {...register("email")} placeholder="tu@correo.com" />
+                {errors.email && <p className="text-sm text-red-600">{errors.email.message}</p>}
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="password">Contraseña</Label>
+                <Input id="password" type="password" {...register("password")} placeholder="••••••••" />
+                {errors.password && <p className="text-sm text-red-600">{errors.password.message}</p>}
+              </div>
+              <Button type="submit" className="w-full text-lg p-3" disabled={isLoading}>
+                {isLoading ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : "Registrarse"}
+              </Button>
+            </form>
+          </CardContent>
+          <CardFooter className="flex justify-center">
+            <p className="text-sm">
+              ¿Ya tienes una cuenta?{' '}
+              <Button variant="link" asChild className="p-0 h-auto">
+                 <Link href="/login">Inicia Sesión</Link>
+              </Button>
+            </p>
+          </CardFooter>
+        </Card>
+      </main>
+    </>
+  );
+}
