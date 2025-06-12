@@ -21,6 +21,12 @@ const nextConfig: NextConfig = {
         hostname: 'fonts.gstatic.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'i.imgur.com', 
+        port: '',
+        pathname: '/**',
       }
     ],
   },
