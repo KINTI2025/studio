@@ -2,7 +2,7 @@
 "use client";
 import React, { useState, useEffect, useCallback } from 'react';
 import type { LessonWord, QuizQuestion } from './QuizQuestion';
-import { generateQuizQuestions } from '@/lib/quizUtils';
+import { generateQuizQuestions } from './quizUtils'; // Updated import path
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
@@ -25,7 +25,7 @@ export function QuizInteractive({ lessonTitle, vocabulary, setCharacterMood }: Q
   const totalQuestions = questions.length;
 
   const loadQuestions = useCallback(() => {
-    const newQuestions = generateQuizQuestions(vocabulary, 5); // Generar 5 preguntas, por ejemplo
+    const newQuestions = generateQuizQuestions(vocabulary, 5); // Generar 5 preguntas
     setQuestions(newQuestions);
     setCurrentQuestionIndex(0);
     setUserSelection(null);
@@ -101,7 +101,7 @@ export function QuizInteractive({ lessonTitle, vocabulary, setCharacterMood }: Q
           <p className="text-sm text-green-600 dark:text-green-400">¡Sigue practicando para mejorar!</p>
         </CardContent>
         <CardFooter>
-            <Button onClick={loadQuestions} className="w-full text-lg p-3">
+            <Button onClick={loadQuestions} className="w-full text-lg p-3 bg-primary hover:bg-primary/90">
                 Practicar de Nuevo
             </Button>
         </CardFooter>
@@ -119,6 +119,9 @@ export function QuizInteractive({ lessonTitle, vocabulary, setCharacterMood }: Q
         </CardHeader>
         <CardContent>
           <p>No hay preguntas para esta lección en este momento.</p>
+          {vocabulary.length > 0 && questions.length === 0 && (
+            <Button onClick={loadQuestions} className="mt-4">Intentar cargar preguntas de nuevo</Button>
+          )}
         </CardContent>
       </Card>
     );
@@ -144,7 +147,7 @@ export function QuizInteractive({ lessonTitle, vocabulary, setCharacterMood }: Q
       </CardHeader>
       <CardContent className="space-y-3">
         {currentQuestion.options.map((option, index) => {
-          let buttonClasses = "w-full justify-start text-left p-4 text-md rounded-lg h-auto min-h-[60px] transition-all duration-300 ease-in-out";
+          let buttonClasses = "w-full justify-start text-left p-4 text-md rounded-lg h-auto min-h-[60px] transition-all duration-300 ease-in-out flex items-center";
           let icon = null;
 
           if (showFeedback) {
@@ -154,20 +157,22 @@ export function QuizInteractive({ lessonTitle, vocabulary, setCharacterMood }: Q
             if (isSelectedOption) {
               if (userSelection?.isCorrect) {
                 buttonClasses += " bg-green-500 hover:bg-green-600 text-white border-green-700";
-                icon = <CheckCircle className="mr-2 h-5 w-5" />;
+                icon = <CheckCircle className="mr-2 h-5 w-5 shrink-0" />;
               } else {
                 buttonClasses += " bg-red-500 hover:bg-red-600 text-white border-red-700";
-                icon = <XCircle className="mr-2 h-5 w-5" />;
+                icon = <XCircle className="mr-2 h-5 w-5 shrink-0" />;
               }
             } else if (isCorrectOption) {
-              // Sutilmente resalta la opción correcta si el usuario eligió incorrectamente
-              buttonClasses += " border-green-500 ring-2 ring-green-300";
+              buttonClasses += " border-green-500 ring-2 ring-green-300"; // Subtle highlight for correct if wrong one chosen
             } else {
                  buttonClasses += " opacity-60 cursor-not-allowed"; 
             }
           } else {
              buttonClasses += " hover:bg-primary/10 dark:hover:bg-primary/20";
           }
+          
+          const displayKichwa = currentQuestion.questionType === 'meaningToKichwa' || showFeedback;
+          const displayMeaning = currentQuestion.questionType === 'kichwaToMeaning' || showFeedback;
 
           return (
             <Button
@@ -178,8 +183,11 @@ export function QuizInteractive({ lessonTitle, vocabulary, setCharacterMood }: Q
               disabled={showFeedback}
             >
               {icon}
-              <span className="flex-1">{option.kichwa}</span>
-              <span className="text-xs text-muted-foreground ml-2">({option.meaning})</span>
+              <span className="flex-1">
+                {displayKichwa && option.kichwa}
+                {displayKichwa && displayMeaning && " – "}
+                {displayMeaning && `(${option.meaning})`}
+              </span>
             </Button>
           );
         })}
