@@ -10,25 +10,25 @@ interface AnimatedCharacterProps {
 
 const characterAssets: Record<'idle' | 'correct' | 'incorrect' | 'completed', { src: string; alt: string; dataAiHint: string; message: string }> = {
   idle: {
-    src: 'https://placehold.co/150x200.png',
+    src: 'https://placehold.co/150x200.png', // Puedes cambiar esta URL
     alt: 'Personaje animado indígena, tu guía de Kichwa',
     dataAiHint: 'indigenous guide cartoon', 
     message: '¡Vamos a aprender!'
   },
   correct: {
-    src: 'https://placehold.co/150x200.png',
+    src: 'https://placehold.co/150x200.png', // Puedes cambiar esta URL
     alt: 'Personaje animado indígena celebrando tu respuesta correcta',
     dataAiHint: 'indigenous guide happy', 
     message: '¡Excelente! ¡Muy bien!'
   },
   incorrect: {
-    src: 'https://placehold.co/150x200.png',
+    src: 'https://placehold.co/150x200.png', // Puedes cambiar esta URL
     alt: 'Personaje animado indígena pensativo ante una respuesta incorrecta',
     dataAiHint: 'indigenous guide thinking', 
     message: 'Mmm, inténtalo de nuevo.'
   },
   completed: {
-    src: 'https://placehold.co/150x200.png',
+    src: 'https://placehold.co/150x200.png', // Puedes cambiar esta URL
     alt: 'Personaje animado indígena feliz por completar la lección',
     dataAiHint: 'indigenous guide celebrating', 
     message: '¡Felicidades! ¡Has completado la lección!'
