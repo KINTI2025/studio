@@ -16,8 +16,17 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'fonts.gstatic.com',
+        port: '',
+        pathname: '/**',
+      }
     ],
   },
+  experimental: {
+    typedRoutes: true,
+  }
 };
 
 export default nextConfig;
