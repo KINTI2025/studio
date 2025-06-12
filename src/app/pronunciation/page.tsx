@@ -1,23 +1,26 @@
+
 "use client";
 
 import { SiteHeader } from '@/components/SiteHeader';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Voicemail, PlayCircle, HomeIcon } from 'lucide-react'; // Voicemail as placeholder icon
 
 const pronunciationItems = [
-  { id: 'alli-puncha', kichwa: 'Alli puncha', meaning: 'Buen día', audioSrc: '/audio/placeholder.mp3' },
-  { id: 'yupa-yupay', kichwa: 'Yupaychani', meaning: 'Gracias', audioSrc: '/audio/placeholder.mp3' }, // Corrected from Yupa yupay if Yupaychani is preferred
-  { id: 'ari', kichwa: 'Ari', meaning: 'Sí', audioSrc: '/audio/placeholder.mp3' },
-  { id: 'mana', kichwa: 'Mana', meaning: 'No', audioSrc: '/audio/placeholder.mp3' },
-  { id: 'allku', kichwa: 'Allku', meaning: 'Perro', audioSrc: '/audio/placeholder.mp3' },
-  { id: 'kuntur', kichwa: 'Kuntur', meaning: 'Cóndor', audioSrc: '/audio/placeholder.mp3' },
+  { id: 'alli-puncha', kichwa: 'Alli puncha', meaning: 'Buen día', audioSrc: '/audio/pronunciation/alli_puncha.mp3' },
+  { id: 'yupaychani', kichwa: 'Yupaychani', meaning: 'Gracias', audioSrc: '/audio/pronunciation/yupaychani.mp3' },
+  { id: 'ari', kichwa: 'Ari', meaning: 'Sí', audioSrc: '/audio/pronunciation/ari.mp3' },
+  { id: 'mana', kichwa: 'Mana', meaning: 'No', audioSrc: '/audio/pronunciation/mana.mp3' },
+  { id: 'allku', kichwa: 'Allku', meaning: 'Perro', audioSrc: '/audio/pronunciation/allku.mp3' },
+  { id: 'kuntur', kichwa: 'Kuntur', meaning: 'Cóndor', audioSrc: '/audio/pronunciation/kuntur.mp3' },
 ];
 
 export default function PronunciationPage() {
   const playAudio = (src: string) => {
-    alert(`Reproduciendo audio desde: ${src} (Marcador de posición)`);
+    // En una aplicación real, aquí se usaría el API de Audio de HTML5 para reproducir el sonido.
+    // new Audio(src).play();
+    alert(`Intentando reproducir audio desde: ${src} (Marcador de posición - el archivo de audio real necesitaría existir en esta ruta)`);
   };
 
   return (
@@ -35,7 +38,7 @@ export default function PronunciationPage() {
           <Voicemail className="h-16 w-16 text-orange-500 mx-auto mb-4" />
           <h1 className="font-headline text-4xl md:text-5xl font-bold text-orange-500 mb-2">Guía de Pronunciación</h1>
           <p className="text-lg md:text-xl text-foreground/80 max-w-2xl mx-auto">
-            ¡Escucha a hablantes nativos y perfecciona tu pronunciación en Kichwa!
+            ¡Escucha y perfecciona tu pronunciación en Kichwa!
           </p>
         </div>
 
@@ -55,7 +58,7 @@ export default function PronunciationPage() {
           ))}
         </div>
         <p className="text-center mt-8 text-sm text-muted-foreground">
-          (La reproducción de audio es un marcador de posición. Se utilizarían grabaciones de audio reales.)
+          (La reproducción de audio es un marcador de posición. Necesitarías agregar los archivos .mp3 reales en la carpeta `public/audio/pronunciation/` para que funcionen).
         </p>
       </main>
     </>
