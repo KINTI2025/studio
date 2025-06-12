@@ -1,22 +1,58 @@
+
+"use client";
+
+import { useState, useEffect } from 'react';
 import { SiteHeader } from '@/components/SiteHeader';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { Star, Award, Gift, Music, BookText, Lock, Unlock, HomeIcon } from 'lucide-react';
+import { Star, Award, Gift, Lock, Unlock, HomeIcon } from 'lucide-react';
 import Image from 'next/image';
 import { Progress } from '@/components/ui/progress';
+import { getNumberOfCompletedLessons } from '@/lib/progressUtils';
 
-const rewards = [
-  { id: 'costume1', title: 'Poncho Tradicional', type: 'Disfraz', unlocked: true, icon: 'https://placehold.co/100x100.png', dataAiHint: 'andean poncho textile' },
-  { id: 'song1', title: 'Canción de Cuna Kichwa', type: 'Canción', unlocked: true, icon: 'https://placehold.co/100x100.png', dataAiHint: 'music notes andean flute' },
-  { id: 'story1', title: 'El Cóndor y la Pastora', type: 'Cuento', unlocked: false, icon: 'https://placehold.co/100x100.png', dataAiHint: 'andean legend illustration' },
-  { id: 'game1', title: 'Juego de Memoria Extra', type: 'Juego Extra', unlocked: false, icon: 'https://placehold.co/100x100.png', dataAiHint: 'game controller bonus' },
-  { id: 'costume2', title: 'Traje de Inti Raymi', type: 'Disfraz', unlocked: false, icon: 'https://placehold.co/100x100.png', dataAiHint: 'inti raymi costume' },
+interface RewardItem {
+  id: string;
+  title: string;
+  type: string;
+  icon: string;
+  dataAiHint: string;
+  unlocksAt: number; // Number of completed lessons to unlock
+  unlocked: boolean; // Will be set dynamically
+}
+
+const initialRewards: Omit<RewardItem, 'unlocked'>[] = [
+  { id: 'costume1', title: 'Poncho Tradicional', type: 'Disfraz', icon: 'https://placehold.co/100x100.png', dataAiHint: 'andean poncho textile', unlocksAt: 1 },
+  { id: 'song1', title: 'Canción de Cuna Kichwa', type: 'Canción', icon: 'https://placehold.co/100x100.png', dataAiHint: 'music notes andean flute', unlocksAt: 2 },
+  { id: 'story1', title: 'El Cóndor y la Pastora', type: 'Cuento', icon: 'https://placehold.co/100x100.png', dataAiHint: 'andean legend illustration', unlocksAt: 3 },
+  { id: 'game1', title: 'Juego de Memoria Extra', type: 'Juego Extra', icon: 'https://placehold.co/100x100.png', dataAiHint: 'game controller bonus', unlocksAt: 4 },
+  { id: 'costume2', title: 'Traje de Inti Raymi', type: 'Disfraz', icon: 'https://placehold.co/100x100.png', dataAiHint: 'inti raymi costume', unlocksAt: 5 },
 ];
 
 export default function RewardsPage() {
-  const coins = 1250;
-  const stars = 45;
+  const [coins, setCoins] = useState(0); // Placeholder, can be loaded from localStorage too
+  const [stars, setStars] = useState(0); // Placeholder
+  const [overallProgress, setOverallProgress] = useState(0); // Placeholder
+  const [dynamicRewards, setDynamicRewards] = useState<RewardItem[]>([]);
+
+  useEffect(() => {
+    const numCompleted = getNumberOfCompletedLessons();
+    
+    // For now, let's set stars based on completed lessons for a visual effect
+    setStars(numCompleted * 10); 
+    // And coins
+    setCoins(numCompleted * 50);
+    // Overall progress can be numCompleted / totalLessons (assuming 5 lessons for now)
+    setOverallProgress( (numCompleted / 5) * 100 );
+
+
+    const updatedRewards = initialRewards.map(reward => ({
+      ...reward,
+      unlocked: numCompleted >= reward.unlocksAt,
+    }));
+    setDynamicRewards(updatedRewards);
+
+  }, []);
 
   return (
     <>
@@ -52,13 +88,13 @@ export default function RewardsPage() {
             </div>
             <div className="w-full md:w-1/3">
               <p className="text-center text-secondary-foreground mb-1">Progreso General</p>
-              <Progress value={60} className="h-4" />
+              <Progress value={overallProgress > 100 ? 100 : overallProgress} className="h-4" />
             </div>
           </CardContent>
         </Card>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {rewards.map((reward) => (
+          {dynamicRewards.map((reward) => (
             <Card key={reward.id} className={`shadow-lg rounded-xl overflow-hidden flex flex-col ${reward.unlocked ? 'border-green-500 border-2' : 'border-muted-foreground/50'}`}>
               <Image src={reward.icon} alt={reward.title} width={150} height={150} className="w-full h-48 object-cover" data-ai-hint={reward.dataAiHint} />
               <CardHeader className="p-4">
@@ -67,12 +103,12 @@ export default function RewardsPage() {
               </CardHeader>
               <CardContent className="p-4 pt-0 mt-auto">
                 {reward.unlocked ? (
-                  <Button variant="ghost" className="w-full text-green-600" disabled>
+                  <Button variant="ghost" className="w-full text-green-600 cursor-default" disabled>
                     <Unlock className="mr-2 h-4 w-4" /> Desbloqueado
                   </Button>
                 ) : (
-                  <Button variant="outline" className="w-full">
-                    <Lock className="mr-2 h-4 w-4" /> Desbloquear
+                  <Button variant="outline" className="w-full" disabled> {/* Disabled for now as unlocking action is not implemented */}
+                    <Lock className="mr-2 h-4 w-4" /> {reward.unlocksAt === 1 ? `${reward.unlocksAt} lección` : `${reward.unlocksAt} lecciones`}
                   </Button>
                 )}
               </CardContent>

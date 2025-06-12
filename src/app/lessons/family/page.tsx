@@ -10,6 +10,7 @@ import { AnimatedCharacter } from '@/components/AnimatedCharacter';
 import type { LessonWord } from '@/components/QuizQuestion';
 import { QuizInteractive } from '@/components/QuizInteractive';
 
+const lessonId = "family";
 const lessonTitle = "👨‍👩‍👧‍👦 Miembros de la familia";
 const vocabulary: LessonWord[] = [
   { kichwa: 'Yaya', meaning: 'Papá', audioSrc: '/audio/placeholder.mp3' },
@@ -62,7 +63,7 @@ export default function LessonFamilyPage() {
         <div className="flex flex-col md:flex-row items-start gap-8 p-6">
           <AnimatedCharacter mood={characterMood} className="w-full md:w-1/3 sticky top-24" />
           <div className="flex-1 space-y-6">
-            <QuizInteractive lessonTitle={lessonTitle} vocabulary={vocabulary} setCharacterMood={setCharacterMood} />
+            <QuizInteractive lessonId={lessonId} lessonTitle={lessonTitle} vocabulary={vocabulary} setCharacterMood={setCharacterMood} />
           </div>
         </div>
         

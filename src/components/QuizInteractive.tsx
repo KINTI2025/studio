@@ -2,25 +2,29 @@
 "use client";
 import React, { useState, useEffect, useCallback } from 'react';
 import type { LessonWord, QuizQuestion } from './QuizQuestion';
-import { generateQuizQuestions } from './quizUtils'; // Updated import path
+import { generateQuizQuestions } from './quizUtils';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { CheckCircle, XCircle, ArrowRight, Lightbulb } from 'lucide-react';
+import { markLessonAsCompleted } from '@/lib/progressUtils';
+import { useToast } from "@/hooks/use-toast";
 
 interface QuizInteractiveProps {
+  lessonId: string; // Added lessonId
   lessonTitle: string;
   vocabulary: LessonWord[];
   setCharacterMood: (mood: 'idle' | 'correct' | 'incorrect' | 'completed') => void;
 }
 
-export function QuizInteractive({ lessonTitle, vocabulary, setCharacterMood }: QuizInteractiveProps) {
+export function QuizInteractive({ lessonId, lessonTitle, vocabulary, setCharacterMood }: QuizInteractiveProps) {
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [userSelection, setUserSelection] = useState<{ selectedMeaning: string; isCorrect: boolean } | null>(null);
   const [showFeedback, setShowFeedback] = useState(false);
   const [score, setScore] = useState(0);
   const [isLessonCompleted, setIsLessonCompleted] = useState(false);
+  const { toast } = useToast();
 
   const totalQuestions = questions.length;
 
@@ -52,8 +56,15 @@ export function QuizInteractive({ lessonTitle, vocabulary, setCharacterMood }: Q
     } else {
       setCharacterMood('completed');
       setIsLessonCompleted(true);
+      markLessonAsCompleted(lessonId); // Mark lesson as completed
+      toast({
+        title: "¡Progreso Guardado!",
+        description: `Has completado la lección: ${lessonTitle}.`,
+        variant: "default",
+        className: "bg-green-500 text-white",
+      });
     }
-  }, [currentQuestionIndex, totalQuestions, setCharacterMood]);
+  }, [currentQuestionIndex, totalQuestions, setCharacterMood, lessonId, lessonTitle, toast]);
 
   const handleOptionClick = useCallback((selectedOption: LessonWord) => {
     if (showFeedback || !currentQuestion) return;
