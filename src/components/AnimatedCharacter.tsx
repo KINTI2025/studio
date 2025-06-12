@@ -11,26 +11,26 @@ interface AnimatedCharacterProps {
 const characterAssets: Record<'idle' | 'correct' | 'incorrect' | 'completed', { src: string; alt: string; dataAiHint: string; message: string }> = {
   idle: {
     src: 'https://placehold.co/150x200.png',
-    alt: 'Kunturín, tu guía Kichwa con traje tradicional',
-    dataAiHint: 'andean warrior waving', // Hint for the provided image
+    alt: 'Personaje animado indígena, tu guía de Kichwa',
+    dataAiHint: 'indigenous guide cartoon', 
     message: '¡Vamos a aprender!'
   },
   correct: {
     src: 'https://placehold.co/150x200.png',
-    alt: 'Kunturín celebrando tu respuesta correcta',
-    dataAiHint: 'andean warrior happy', // Hint for a happy version of the new character
+    alt: 'Personaje animado indígena celebrando tu respuesta correcta',
+    dataAiHint: 'indigenous guide happy', 
     message: '¡Excelente! ¡Muy bien!'
   },
   incorrect: {
     src: 'https://placehold.co/150x200.png',
-    alt: 'Kunturín pensativo ante una respuesta incorrecta',
-    dataAiHint: 'andean warrior thinking', // Hint for a thoughtful version of the new character
+    alt: 'Personaje animado indígena pensativo ante una respuesta incorrecta',
+    dataAiHint: 'indigenous guide thinking', 
     message: 'Mmm, inténtalo de nuevo.'
   },
   completed: {
     src: 'https://placehold.co/150x200.png',
-    alt: 'Kunturín feliz por completar la lección',
-    dataAiHint: 'andean warrior celebrating', // Hint for a celebrating version of the new character
+    alt: 'Personaje animado indígena feliz por completar la lección',
+    dataAiHint: 'indigenous guide celebrating', 
     message: '¡Felicidades! ¡Has completado la lección!'
   }
 };
@@ -55,7 +55,7 @@ export function AnimatedCharacter({ mood = 'idle', className }: AnimatedCharacte
         alt={currentAsset.alt}
         width={150}
         height={200}
-        className="rounded-lg mb-4 object-contain" // Changed to object-contain to better fit potentially different aspect ratios
+        className="rounded-lg mb-4 object-contain"
         data-ai-hint={currentAsset.dataAiHint}
       />
       <p className={`font-semibold text-xl ${moodTextColor}`}>
