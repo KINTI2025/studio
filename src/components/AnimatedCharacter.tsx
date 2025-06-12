@@ -10,27 +10,27 @@ interface AnimatedCharacterProps {
 
 const characterAssets: Record<'idle' | 'correct' | 'incorrect' | 'completed', { src: string; alt: string; dataAiHint: string; message: string }> = {
   idle: {
-    src: 'https://placehold.co/150x200.png', // Puedes cambiar esta URL
-    alt: 'Personaje animado indígena, tu guía de Kichwa',
-    dataAiHint: 'indigenous guide cartoon', 
+    src: 'https://placehold.co/150x200.png', // Reemplaza esta URL con el enlace directo a tu imagen "idle"
+    alt: 'Personaje animado indígena (sin fondo), tu guía de Kichwa',
+    dataAiHint: 'indigenous character no-background guide',
     message: '¡Vamos a aprender!'
   },
   correct: {
-    src: 'https://placehold.co/150x200.png', // Puedes cambiar esta URL
-    alt: 'Personaje animado indígena celebrando tu respuesta correcta',
-    dataAiHint: 'indigenous guide happy', 
+    src: 'https://placehold.co/150x200.png', // Reemplaza si tienes una imagen específica para "correct"
+    alt: 'Personaje animado indígena (sin fondo) celebrando tu respuesta correcta',
+    dataAiHint: 'indigenous character no-background happy',
     message: '¡Excelente! ¡Muy bien!'
   },
   incorrect: {
-    src: 'https://placehold.co/150x200.png', // Puedes cambiar esta URL
-    alt: 'Personaje animado indígena pensativo ante una respuesta incorrecta',
-    dataAiHint: 'indigenous guide thinking', 
+    src: 'https://placehold.co/150x200.png', // Reemplaza si tienes una imagen específica para "incorrect"
+    alt: 'Personaje animado indígena (sin fondo) pensativo ante una respuesta incorrecta',
+    dataAiHint: 'indigenous character no-background thinking',
     message: 'Mmm, inténtalo de nuevo.'
   },
   completed: {
-    src: 'https://placehold.co/150x200.png', // Puedes cambiar esta URL
-    alt: 'Personaje animado indígena feliz por completar la lección',
-    dataAiHint: 'indigenous guide celebrating', 
+    src: 'https://placehold.co/150x200.png', // Reemplaza si tienes una imagen específica para "completed"
+    alt: 'Personaje animado indígena (sin fondo) feliz por completar la lección',
+    dataAiHint: 'indigenous character no-background celebrating',
     message: '¡Felicidades! ¡Has completado la lección!'
   }
 };
