@@ -14,7 +14,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { SiteHeader } from '@/components/SiteHeader';
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, LogIn } from 'lucide-react';
+import { Loader2, LogIn, ArrowLeft } from 'lucide-react';
 
 const loginSchema = z.object({
   email: z.string().email({ message: "Por favor, ingresa un correo electrónico válido." }),
@@ -40,7 +40,7 @@ export default function LoginPage() {
         description: "Bienvenido/a de nuevo a Kichwa Kuntur.",
         className: "bg-green-500 text-white",
       });
-      router.push('/'); // Redirige a la página principal después del login
+      router.push('/'); 
     } catch (error: any) {
       let errorMessage = "Error al iniciar sesión. Verifica tus credenciales.";
       if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
@@ -79,9 +79,21 @@ export default function LoginPage() {
                 <Input id="password" type="password" {...register("password")} placeholder="••••••••" />
                 {errors.password && <p className="text-sm text-red-600">{errors.password.message}</p>}
               </div>
-              <Button type="submit" className="w-full text-lg p-3" disabled={isLoading}>
-                {isLoading ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : "Iniciar Sesión"}
-              </Button>
+              <div className="flex flex-col space-y-3">
+                <Button 
+                  type="button" 
+                  variant="outline" 
+                  onClick={() => router.back()}
+                  className="w-full text-lg p-3"
+                  disabled={isLoading}
+                >
+                  <ArrowLeft className="mr-2 h-5 w-5" />
+                  Volver
+                </Button>
+                <Button type="submit" className="w-full text-lg p-3" disabled={isLoading}>
+                  {isLoading ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : "Iniciar Sesión"}
+                </Button>
+              </div>
             </form>
           </CardContent>
           <CardFooter className="flex justify-center">
