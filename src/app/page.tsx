@@ -4,7 +4,7 @@ import { SiteHeader } from '@/components/SiteHeader';
 import { KunturinMascot } from '@/components/KunturinMascot';
 import { NavButton } from '@/components/navigation/NavButton';
 import { Button } from '@/components/ui/button'; // Import Button for auth actions
-import { BookOpen, Gamepad2, Star, Voicemail, Sparkles, HomeIcon, UserPlus, LogIn } from 'lucide-react';
+import { BookOpen, Gamepad2, Star, Voicemail, UserPlus, LogIn } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import Link from 'next/link';
 
@@ -44,7 +44,7 @@ export default function HomePage() {
             </Button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto w-full">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto w-full">
             <NavButton href="/lessons" icon={<BookOpen />} className="bg-primary hover:bg-primary/90 text-primary-foreground">
               Lecciones de Kichwa
             </NavButton>
@@ -56,12 +56,6 @@ export default function HomePage() {
             </NavButton>
             <NavButton href="/pronunciation" icon={<Voicemail />} className="bg-orange-400 hover:bg-orange-500 text-white">
               Guía de Pronunciación
-            </NavButton>
-            <NavButton href="/learning-path" icon={<Sparkles />} className="bg-teal-400 hover:bg-teal-500 text-white">
-              Ruta Personalizada
-            </NavButton>
-            <NavButton href="/story-time" icon={<HomeIcon />} className="bg-purple-400 hover:bg-purple-500 text-white col-span-1 md:col-span-2 lg:col-span-1">
-              Cuentos con Kunturín
             </NavButton>
           </div>
         )}
