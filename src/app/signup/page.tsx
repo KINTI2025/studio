@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -6,7 +7,7 @@ import { useRouter } from 'next/navigation';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { createUserWithEmailAndPassword } from 'firebase/auth';
+import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -17,6 +18,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Loader2, UserPlus, ArrowLeft } from 'lucide-react';
 
 const signupSchema = z.object({
+  username: z.string().min(3, { message: "El usuario debe tener al menos 3 caracteres." }),
   email: z.string().email({ message: "Por favor, ingresa un correo electrónico válido." }),
   password: z.string().min(6, { message: "La contraseña debe tener al menos 6 caracteres." }),
 });
@@ -34,7 +36,16 @@ export default function SignupPage() {
   const onSubmit: SubmitHandler<SignupFormValues> = async (data) => {
     setIsLoading(true);
     try {
-      await createUserWithEmailAndPassword(auth, data.email, data.password);
+      const userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password);
+      // Actualizar perfil de Firebase con el displayName (username)
+      // Nota: Esto solo actualiza el displayName en el objeto User de Firebase Auth.
+      // Para un almacenamiento persistente y consultable de nombres de usuario únicos,
+      // normalmente se usaría Firestore o Realtime Database.
+      if (userCredential.user) {
+        await updateProfile(userCredential.user, {
+          displayName: data.username,
+        });
+      }
       toast({
         title: "¡Cuenta Creada!",
         description: "Tu cuenta ha sido creada exitosamente. Serás redirigido.",
@@ -64,11 +75,16 @@ export default function SignupPage() {
         <Card className="w-full max-w-md shadow-xl rounded-xl">
           <CardHeader className="text-center">
             <UserPlus className="h-12 w-12 mx-auto text-primary mb-3" />
-            <CardTitle className="font-headline text-3xl text-primary">Crear Cuenta</CardTitle>
+            <CardTitle className="font-headline text-3xl text-primary">Crear nueva cuenta</CardTitle>
             <CardDescription>Únete a Kichwa Kuntur para guardar tu progreso.</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+              <div className="space-y-2">
+                <Label htmlFor="username">Usuario</Label>
+                <Input id="username" type="text" {...register("username")} placeholder="Tu nombre de usuario" />
+                {errors.username && <p className="text-sm text-red-600">{errors.username.message}</p>}
+              </div>
               <div className="space-y-2">
                 <Label htmlFor="email">Correo Electrónico</Label>
                 <Input id="email" type="email" {...register("email")} placeholder="tu@correo.com" />

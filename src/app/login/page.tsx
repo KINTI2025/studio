@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -64,10 +65,10 @@ export default function LoginPage() {
         <Card className="w-full max-w-md shadow-xl rounded-xl">
           <CardHeader className="text-center">
             <LogIn className="h-12 w-12 mx-auto text-primary mb-3" />
-            <CardTitle className="font-headline text-3xl text-primary">Iniciar Sesión</CardTitle>
+            <CardTitle className="font-headline text-3xl text-primary">Iniciar sesión</CardTitle>
             <CardDescription>Accede a tu cuenta de Kichwa Kuntur.</CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="space-y-6">
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
               <div className="space-y-2">
                 <Label htmlFor="email">Correo Electrónico</Label>
@@ -91,10 +92,15 @@ export default function LoginPage() {
                   Volver
                 </Button>
                 <Button type="submit" className="w-full text-lg p-3" disabled={isLoading}>
-                  {isLoading ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : "Iniciar Sesión"}
+                  {isLoading ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : "Ingresar"}
                 </Button>
               </div>
             </form>
+            <div className="text-center">
+              <Button variant="link" asChild className="p-0 h-auto text-sm">
+                <Link href="/forgot-password">¿Olvidaste tu contraseña?</Link> 
+              </Button>
+            </div>
           </CardContent>
           <CardFooter className="flex justify-center">
             <p className="text-sm">
