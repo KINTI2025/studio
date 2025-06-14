@@ -1,9 +1,12 @@
-"use client"; // Necesario para useAuth y KunturinMascot que podría tener lógica de cliente
+
+"use client"; 
 import { SiteHeader } from '@/components/SiteHeader';
 import { KunturinMascot } from '@/components/KunturinMascot';
 import { NavButton } from '@/components/navigation/NavButton';
-import { BookOpen, Gamepad2, Star, Voicemail, Sparkles, HomeIcon, UserCircle, LogIn } from 'lucide-react';
+import { Button } from '@/components/ui/button'; // Import Button for auth actions
+import { BookOpen, Gamepad2, Star, Voicemail, Sparkles, HomeIcon, UserPlus, LogIn } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import Link from 'next/link';
 
 
 export default function HomePage() {
@@ -12,8 +15,8 @@ export default function HomePage() {
   return (
     <>
       <SiteHeader />
-      <main className="flex-1 container mx-auto px-4 py-8">
-        <div className="flex flex-col items-center text-center mb-12">
+      <main className="flex-1 container mx-auto px-4 py-8 flex flex-col items-center">
+        <div className="flex flex-col items-center text-center mb-10">
           <KunturinMascot size={150} className="mb-6" />
           <h1 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-2">
             ¡Allinllachu! ¡Bienvenido a Kichwa Kuntur!
@@ -23,32 +26,45 @@ export default function HomePage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto">
-          <NavButton href="/lessons" icon={<BookOpen />} className="bg-primary hover:bg-primary/90 text-primary-foreground">
-            Lecciones de Kichwa
-          </NavButton>
-          <NavButton href="/games" icon={<Gamepad2 />} className="bg-accent hover:bg-accent/90 text-accent-foreground">
-            Juegos Interactivos
-          </NavButton>
-          <NavButton href="/rewards" icon={<Star />} className="bg-secondary hover:bg-secondary/90 text-secondary-foreground">
-            Recompensas y Logros
-          </NavButton>
-          <NavButton href="/pronunciation" icon={<Voicemail />} className="bg-orange-400 hover:bg-orange-500 text-white">
-            Guía de Pronunciación
-          </NavButton>
-          <NavButton href="/learning-path" icon={<Sparkles />} className="bg-teal-400 hover:bg-teal-500 text-white">
-            Ruta Personalizada
-          </NavButton>
-          <NavButton href="/story-time" icon={<HomeIcon />} className="bg-purple-400 hover:bg-purple-500 text-white col-span-1 md:col-span-2 lg:col-span-1">
-            Cuentos con Kunturín
-          </NavButton>
-
-          {!loading && !user && (
-             <NavButton href="/login" icon={<LogIn />} className="bg-green-500 hover:bg-green-600 text-white md:col-start-2 lg:col-start-auto">
-                ¡Únete o Inicia Sesión!
+        {loading ? (
+          <div className="flex justify-center items-center h-32">
+            {/* Puedes poner un spinner aquí si lo deseas, aunque AuthContext ya muestra uno global */}
+          </div>
+        ) : !user ? (
+          <div className="flex flex-col items-center space-y-4 w-full max-w-xs">
+            <Button asChild className="w-full text-lg p-6 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground">
+              <Link href="/signup">
+                <UserPlus className="mr-2 h-5 w-5" /> Registrar
+              </Link>
+            </Button>
+            <Button asChild variant="outline" className="w-full text-lg p-6 rounded-xl">
+              <Link href="/login">
+                <LogIn className="mr-2 h-5 w-5" /> Ya tengo cuenta
+              </Link>
+            </Button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto w-full">
+            <NavButton href="/lessons" icon={<BookOpen />} className="bg-primary hover:bg-primary/90 text-primary-foreground">
+              Lecciones de Kichwa
             </NavButton>
-          )}
-        </div>
+            <NavButton href="/games" icon={<Gamepad2 />} className="bg-accent hover:bg-accent/90 text-accent-foreground">
+              Juegos Interactivos
+            </NavButton>
+            <NavButton href="/rewards" icon={<Star />} className="bg-secondary hover:bg-secondary/90 text-secondary-foreground">
+              Recompensas y Logros
+            </NavButton>
+            <NavButton href="/pronunciation" icon={<Voicemail />} className="bg-orange-400 hover:bg-orange-500 text-white">
+              Guía de Pronunciación
+            </NavButton>
+            <NavButton href="/learning-path" icon={<Sparkles />} className="bg-teal-400 hover:bg-teal-500 text-white">
+              Ruta Personalizada
+            </NavButton>
+            <NavButton href="/story-time" icon={<HomeIcon />} className="bg-purple-400 hover:bg-purple-500 text-white col-span-1 md:col-span-2 lg:col-span-1">
+              Cuentos con Kunturín
+            </NavButton>
+          </div>
+        )}
       </main>
       <footer className="py-6 text-center text-sm text-muted-foreground">
         © {new Date().getFullYear()} Kichwa Kuntur. ¡Aprendamos y preservemos nuestras lenguas!
