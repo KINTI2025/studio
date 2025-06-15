@@ -56,6 +56,8 @@ export default function SignupPage() {
       let errorMessage = "Ocurrió un error al crear la cuenta.";
       if (error.code === 'auth/email-already-in-use') {
         errorMessage = "Este correo electrónico ya está en uso. Intenta iniciar sesión.";
+      } else if (error.code === 'auth/api-key-not-valid') {
+        errorMessage = "Error de configuración: La clave API de Firebase no es válida. Por favor, revisa tu configuración.";
       }
       console.error("Error en el registro:", error);
       toast({
