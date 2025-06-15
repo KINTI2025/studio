@@ -42,6 +42,8 @@ export default function SignupPage() {
         await updateProfile(userCredential.user, {
           displayName: data.username,
         });
+        // Aquí es donde podríamos añadir el usuario a Firestore en el futuro
+        // Ejemplo: await addUserToFirestore(userCredential.user, data.username);
       }
       toast({
         title: "¡Cuenta Creada Exitosamente!",

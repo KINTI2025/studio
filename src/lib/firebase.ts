@@ -11,6 +11,7 @@ import { getAuth, type Auth } from "firebase/auth";
 // IMPORTANT: Ensure you have these values in your .env file (e.g., .env.local)
 // and they are prefixed with NEXT_PUBLIC_ as shown below.
 // Example: NEXT_PUBLIC_FIREBASE_API_KEY="your_actual_api_key"
+
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
   authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
@@ -27,25 +28,35 @@ if (process.env.NODE_ENV === 'development') {
     'apiKey',
     'authDomain',
     'projectId',
+    'appId', // Added appId as essential
+    'messagingSenderId' // Added messagingSenderId as essential for some Firebase services
   ];
   let configErrorDetected = false;
+  let missingKeysMessage = "Errores de configuración de Firebase detectados:\n";
+
   for (const key of essentialKeys) {
     if (!firebaseConfig[key]) {
-      console.error(
-        `Firebase Config Error: '${key}' is missing. ` +
-        `Please ensure 'NEXT_PUBLIC_FIREBASE_${key.toUpperCase()}' is correctly set in your .env file ` +
-        `and that you have restarted the development server.`
-      );
+      const envVarName = `NEXT_PUBLIC_FIREBASE_${key.replace(/([A-Z])/g, '_$1').toUpperCase()}`;
+      missingKeysMessage += `- Falta '${key}'. Asegúrate de que '${envVarName}' está configurada en tu archivo .env.\n`;
       configErrorDetected = true;
     }
   }
+
   if (configErrorDetected) {
-    console.error(
-      "Critical Firebase configuration is missing. Firebase services will likely fail. " +
-      "Verify your .env file and restart the Next.js development server."
+    missingKeysMessage += "\nPor favor, verifica tu archivo .env y reinicia el servidor de desarrollo Next.js.";
+    console.error(missingKeysMessage);
+    // Podrías lanzar un error aquí para detener la app si lo prefieres,
+    // o mostrar un mensaje más visible en la UI en lugar de solo en la consola.
+  } else if (!firebaseConfig.apiKey?.startsWith("AIza")) { // Basic sanity check for API key format
+    console.warn(
+        "Advertencia de Configuración de Firebase: El formato de 'apiKey' parece incorrecto. " +
+        "Asegúrate de que 'NEXT_PUBLIC_FIREBASE_API_KEY' es correcto en tu archivo .env y reinicia el servidor."
     );
+  } else {
+    console.log("Configuración de Firebase cargada correctamente desde las variables de entorno.");
   }
 }
+
 
 // Initialize Firebase
 let app: FirebaseApp;
@@ -58,4 +69,3 @@ if (getApps().length === 0) {
 const auth: Auth = getAuth(app);
 
 export { app, auth };
-
