@@ -7,7 +7,7 @@ import { BookOpen, ArrowRight, HomeIcon } from 'lucide-react';
 import Image from 'next/image';
 
 const lessonCategories = [
-  { id: 'greetings', title: '🌞 Saludos y frases básicas', description: 'Aprende a decir hola, adiós y otras frases comunes. (15 palabras/frases)', icon: 'https://placehold.co/100x100.png', dataAiHint: 'kichwa greeting symbol', path: '/lessons/greetings' },
+  { id: 'greetings', title: '🌞 Saludos y frases básicas', description: 'Aprende a decir hola, adiós y otras frases comunes. (15 palabras/frases)', icon: 'https://i.imgur.com/TT0Gi0m.png', dataAiHint: 'kichwa greeting symbol', path: '/lessons/greetings' },
   { id: 'numbers', title: '🔢 Números y conteo', description: 'Domina el conteo en Kichwa. (15 palabras)', icon: 'https://placehold.co/100x100.png', dataAiHint: 'kichwa number symbol', path: '/lessons/numbers' },
   { id: 'animals', title: '🐾 Animales andinos', description: 'Descubre los nombres en Kichwa de los animales de los Andes. (15 palabras)', icon: 'https://placehold.co/100x100.png', dataAiHint: 'llama alpaca condor', path: '/lessons/animals' },
   { id: 'family', title: '👨‍👩‍👧‍👦 Miembros de la familia', description: 'Aprende los términos para los miembros de la familia. (15 palabras)', icon: 'https://placehold.co/100x100.png', dataAiHint: 'kichwa family symbol', path: '/lessons/family' },
@@ -38,7 +38,7 @@ export default function LessonsPage() {
           {lessonCategories.map((category) => (
             <Card key={category.id} className="shadow-lg hover:shadow-xl transition-shadow duration-300 rounded-xl overflow-hidden flex flex-col">
               <CardHeader className="items-center text-center p-6 bg-secondary/30">
-                <Image src={category.icon} alt={category.title} width={80} height={80} className="rounded-full mb-3" data-ai-hint={category.dataAiHint} />
+                <Image src={category.icon} alt={category.title} width={80} height={80} className="rounded-full mb-3 object-cover" data-ai-hint={category.dataAiHint} />
               </CardHeader>
               <CardContent className="p-6 flex-grow flex flex-col">
                 <CardTitle className="font-headline text-2xl text-primary">{category.title}</CardTitle>
