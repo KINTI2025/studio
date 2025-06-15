@@ -50,12 +50,12 @@ export default function SignupPage() {
       });
       router.push('/'); 
     } catch (error: any) {
-      console.error("Error detallado en el registro:", error); // Log detallado
+      console.error("Error detallado en el registro:", error); 
       let errorMessage = "Ocurrió un error al crear la cuenta. Revisa la consola para más detalles.";
       if (error.code === 'auth/email-already-in-use') {
         errorMessage = "Este correo electrónico ya está en uso. Intenta iniciar sesión.";
-      } else if (error.code === 'auth/api-key-not-valid') {
-        errorMessage = "Error de configuración: La clave API de Firebase no es válida. Por favor, revisa tu archivo .env y la configuración en Firebase Console.";
+      } else if (error.code === 'auth/api-key-not-valid' || error.code === 'auth/configuration-not-found') {
+        errorMessage = "Error de configuración de Firebase. Por favor, asegúrate de que las variables de entorno (API key, etc.) estén correctamente configuradas en tu archivo .env y que el servidor de desarrollo haya sido reiniciado.";
       } else if (error.code === 'auth/network-request-failed') {
         errorMessage = "Error de red. Por favor, verifica tu conexión a internet e inténtalo de nuevo.";
       } else {

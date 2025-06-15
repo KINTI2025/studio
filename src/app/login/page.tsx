@@ -43,12 +43,12 @@ export default function LoginPage() {
       });
       router.push('/'); 
     } catch (error: any) {
-      console.error("Error detallado en el inicio de sesión:", error); // Log detallado
+      console.error("Error detallado en el inicio de sesión:", error); 
       let errorMessage = "Error al iniciar sesión. Revisa la consola para más detalles.";
       if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
         errorMessage = "Correo electrónico o contraseña incorrectos.";
-      } else if (error.code === 'auth/api-key-not-valid') {
-        errorMessage = "Error de configuración: La clave API de Firebase no es válida. Por favor, revisa tu archivo .env y la configuración en Firebase Console.";
+      } else if (error.code === 'auth/api-key-not-valid' || error.code === 'auth/configuration-not-found') {
+         errorMessage = "Error de configuración de Firebase. Por favor, asegúrate de que las variables de entorno (API key, etc.) estén correctamente configuradas en tu archivo .env y que el servidor de desarrollo haya sido reiniciado.";
       } else if (error.code === 'auth/network-request-failed') {
         errorMessage = "Error de red. Por favor, verifica tu conexión a internet e inténtalo de nuevo.";
       } else {
