@@ -37,29 +37,31 @@ export default function SignupPage() {
     setIsLoading(true);
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password);
-      // Actualizar perfil de Firebase con el displayName (username)
-      // Nota: Esto solo actualiza el displayName en el objeto User de Firebase Auth.
-      // Para un almacenamiento persistente y consultable de nombres de usuario únicos,
-      // normalmente se usaría Firestore o Realtime Database.
+      
       if (userCredential.user) {
         await updateProfile(userCredential.user, {
           displayName: data.username,
         });
       }
       toast({
-        title: "¡Cuenta Creada!",
-        description: "Tu cuenta ha sido creada exitosamente. Serás redirigido.",
+        title: "¡Cuenta Creada Exitosamente!",
+        description: "Serás redirigido al menú principal.",
         className: "bg-green-500 text-white",
       });
       router.push('/'); 
     } catch (error: any) {
-      let errorMessage = "Ocurrió un error al crear la cuenta.";
+      console.error("Error detallado en el registro:", error); // Log detallado
+      let errorMessage = "Ocurrió un error al crear la cuenta. Revisa la consola para más detalles.";
       if (error.code === 'auth/email-already-in-use') {
         errorMessage = "Este correo electrónico ya está en uso. Intenta iniciar sesión.";
       } else if (error.code === 'auth/api-key-not-valid') {
-        errorMessage = "Error de configuración: La clave API de Firebase no es válida. Por favor, revisa tu configuración.";
+        errorMessage = "Error de configuración: La clave API de Firebase no es válida. Por favor, revisa tu archivo .env y la configuración en Firebase Console.";
+      } else if (error.code === 'auth/network-request-failed') {
+        errorMessage = "Error de red. Por favor, verifica tu conexión a internet e inténtalo de nuevo.";
+      } else {
+        errorMessage = `Error al crear la cuenta (${error.code || 'desconocido'}). Por favor, verifica los datos, tu conexión y la configuración de Firebase. Revisa la consola del navegador para más detalles.`;
       }
-      console.error("Error en el registro:", error);
+      
       toast({
         title: "Error en el Registro",
         description: errorMessage,

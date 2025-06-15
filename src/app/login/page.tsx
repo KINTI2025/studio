@@ -38,18 +38,23 @@ export default function LoginPage() {
       await signInWithEmailAndPassword(auth, data.email, data.password);
       toast({
         title: "¡Inicio de Sesión Exitoso!",
-        description: "Bienvenido/a de nuevo a Kichwa Kuntur.",
+        description: "Bienvenido/a de nuevo. Serás redirigido al menú principal.",
         className: "bg-green-500 text-white",
       });
       router.push('/'); 
     } catch (error: any) {
-      let errorMessage = "Error al iniciar sesión. Verifica tus credenciales.";
+      console.error("Error detallado en el inicio de sesión:", error); // Log detallado
+      let errorMessage = "Error al iniciar sesión. Revisa la consola para más detalles.";
       if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
         errorMessage = "Correo electrónico o contraseña incorrectos.";
       } else if (error.code === 'auth/api-key-not-valid') {
-        errorMessage = "Error de configuración: La clave API de Firebase no es válida. Por favor, revisa tu configuración.";
+        errorMessage = "Error de configuración: La clave API de Firebase no es válida. Por favor, revisa tu archivo .env y la configuración en Firebase Console.";
+      } else if (error.code === 'auth/network-request-failed') {
+        errorMessage = "Error de red. Por favor, verifica tu conexión a internet e inténtalo de nuevo.";
+      } else {
+         errorMessage = `Error al iniciar sesión (${error.code || 'desconocido'}). Por favor, verifica los datos, tu conexión y la configuración de Firebase. Revisa la consola del navegador para más detalles.`;
       }
-      console.error("Error en el inicio de sesión:", error);
+      
       toast({
         title: "Error al Iniciar Sesión",
         description: errorMessage,
