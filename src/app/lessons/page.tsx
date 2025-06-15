@@ -9,7 +9,7 @@ import Image from 'next/image';
 const lessonCategories = [
   { id: 'greetings', title: '🌞 Saludos y frases básicas', description: 'Aprende a decir hola, adiós y otras frases comunes. (15 palabras/frases)', icon: 'https://i.imgur.com/TT0Gi0m.png', dataAiHint: 'kichwa greeting symbol', path: '/lessons/greetings' },
   { id: 'numbers', title: '🔢 Números y conteo', description: 'Domina el conteo en Kichwa. (15 palabras)', icon: 'https://i.imgur.com/eOSZEZm.jpeg', dataAiHint: 'kichwa number symbol', path: '/lessons/numbers' },
-  { id: 'animals', title: '🐾 Animales andinos', description: 'Descubre los nombres en Kichwa de los animales de los Andes. (15 palabras)', icon: 'https://placehold.co/100x100.png', dataAiHint: 'llama alpaca condor', path: '/lessons/animals' },
+  { id: 'animals', title: '🐾 Animales andinos', description: 'Descubre los nombres en Kichwa de los animales de los Andes. (15 palabras)', icon: 'https://i.imgur.com/Ws0rjDA.png', dataAiHint: 'llama alpaca condor', path: '/lessons/animals' },
   { id: 'family', title: '👨‍👩‍👧‍👦 Miembros de la familia', description: 'Aprende los términos para los miembros de la familia. (15 palabras)', icon: 'https://placehold.co/100x100.png', dataAiHint: 'kichwa family symbol', path: '/lessons/family' },
   { id: 'culture', title: '🧭 Cultura quichua', description: 'Explora aspectos de las tradiciones y la vida diaria Kichwa. (15 palabras)', icon: 'https://placehold.co/100x100.png', dataAiHint: 'andean culture textile', path: '/lessons/culture' },
 ];
