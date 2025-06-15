@@ -58,3 +58,4 @@ if (getApps().length === 0) {
 const auth: Auth = getAuth(app);
 
 export { app, auth };
+
