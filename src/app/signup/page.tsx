@@ -8,7 +8,8 @@ import { useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
+import { auth, db } from '@/lib/firebase'; // Import db
+import { doc, setDoc } from "firebase/firestore"; // Import Firestore functions
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -42,9 +43,16 @@ export default function SignupPage() {
         await updateProfile(userCredential.user, {
           displayName: data.username,
         });
-        // Aquí es donde podríamos añadir el usuario a Firestore en el futuro
-        // Ejemplo: await addUserToFirestore(userCredential.user, data.username);
+
+        // Guardar información adicional del usuario en Firestore
+        await setDoc(doc(db, "users", userCredential.user.uid), {
+          username: data.username,
+          email: data.email,
+          uid: userCredential.user.uid,
+          createdAt: new Date().toISOString(), // Opcional: guardar fecha de creación
+        });
       }
+
       toast({
         title: "¡Cuenta Creada Exitosamente!",
         description: "Serás redirigido al menú principal.",
