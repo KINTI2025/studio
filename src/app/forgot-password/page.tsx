@@ -41,7 +41,7 @@ export default function ForgotPasswordPage() {
       setEmailSent(true);
       toast({
         title: "Correo Enviado",
-        description: "Si existe una cuenta con ese correo, recibirás un enlace para restablecer tu contraseña.",
+        description: "Si existe una cuenta con ese correo, recibirás un enlace para restablecer tu contraseña. Revisa también tu carpeta de spam.",
         className: "bg-green-500 text-white",
       });
     } catch (error: any) {
@@ -51,6 +51,13 @@ export default function ForgotPasswordPage() {
       // Pero podemos manejar errores genéricos.
       if (error.code === 'auth/invalid-email') {
         errorMessage = "El correo electrónico proporcionado no es válido.";
+      } else if (error.code === 'auth/user-not-found') {
+        // Aunque Firebase no siempre devuelve este error, si lo hace, usamos el mismo mensaje que el de éxito para no revelar info.
+         errorMessage = "Si existe una cuenta con ese correo, recibirás un enlace para restablecer tu contraseña. Revisa también tu carpeta de spam.";
+      } else if (error.code === 'auth/missing-email') {
+         errorMessage = "Por favor, ingresa un correo electrónico.";
+      } else if (error.code === 'auth/network-request-failed') {
+        errorMessage = "Error de red. Por favor, verifica tu conexión a internet e inténtalo de nuevo.";
       }
       toast({
         title: "Error",
@@ -89,7 +96,7 @@ export default function ForgotPasswordPage() {
                    <Button 
                     type="button" 
                     variant="outline" 
-                    onClick={() => router.push('/login')} // Llevamos a login en lugar de router.back() para ser explícitos
+                    onClick={() => router.push('/login')} 
                     className="w-full text-lg p-3"
                     disabled={isLoading}
                   >
