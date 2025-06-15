@@ -38,7 +38,7 @@ export default function LessonsPage() {
           {lessonCategories.map((category) => (
             <Card key={category.id} className="shadow-lg hover:shadow-xl transition-shadow duration-300 rounded-xl overflow-hidden flex flex-col">
               <CardHeader className="items-center text-center p-6 bg-secondary/30">
-                <Image src={category.icon} alt={category.title} width={80} height={80} className="rounded-full mb-3" data-ai-hint={category.dataAiHint} unoptimized={true} />
+                <Image src={category.icon} alt={category.title} width={80} height={80} className="rounded-full mb-3" data-ai-hint={category.dataAiHint} />
               </CardHeader>
               <CardContent className="p-6 flex-grow flex flex-col">
                 <CardTitle className="font-headline text-2xl text-primary">{category.title}</CardTitle>
@@ -56,4 +56,3 @@ export default function LessonsPage() {
     </>
   );
 }
-
