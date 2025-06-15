@@ -40,17 +40,30 @@ export default function SignupPage() {
       const userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password);
       
       if (userCredential.user) {
+        // Actualizar perfil de Firebase Auth con el displayName (username)
         await updateProfile(userCredential.user, {
           displayName: data.username,
         });
 
         // Guardar información adicional del usuario en Firestore
-        await setDoc(doc(db, "users", userCredential.user.uid), {
-          username: data.username,
-          email: data.email,
-          uid: userCredential.user.uid,
-          createdAt: new Date().toISOString(), // Opcional: guardar fecha de creación
-        });
+        try {
+          await setDoc(doc(db, "users", userCredential.user.uid), {
+            username: data.username,
+            email: data.email,
+            uid: userCredential.user.uid,
+            createdAt: new Date().toISOString(),
+          });
+        } catch (firestoreError: any) {
+          console.error("Error al guardar datos en Firestore:", firestoreError);
+          toast({
+            title: "Error de Perfil",
+            description: `Tu cuenta fue creada, pero hubo un problema al guardar tus datos de perfil en la base de datos: ${firestoreError.message}. Por favor, contacta soporte si el problema persiste.`,
+            variant: "destructive",
+          });
+          // El usuario ya está autenticado, así que aún lo redirigimos pero con una advertencia.
+          router.push('/');
+          return; // Salir para no mostrar el toast de éxito completo si Firestore falló.
+        }
       }
 
       toast({
