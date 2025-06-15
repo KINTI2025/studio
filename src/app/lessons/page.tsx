@@ -38,10 +38,10 @@ export default function LessonsPage() {
           {lessonCategories.map((category) => (
             <Card key={category.id} className="shadow-lg hover:shadow-xl transition-shadow duration-300 rounded-xl overflow-hidden flex flex-col">
               <CardHeader className="items-center text-center p-6 bg-secondary/30">
-                <Image src={category.icon} alt={category.title} width={80} height={80} className="rounded-full mb-3" data-ai-hint={category.dataAiHint} />
-                <CardTitle className="font-headline text-2xl text-primary">{category.title}</CardTitle>
+                <Image src={category.icon} alt={category.title} width={80} height={80} className="rounded-full mb-3" data-ai-hint={category.dataAiHint} unoptimized={true} />
               </CardHeader>
               <CardContent className="p-6 flex-grow flex flex-col">
+                <CardTitle className="font-headline text-2xl text-primary">{category.title}</CardTitle>
                 <CardDescription className="text-base text-foreground/70 mb-4 flex-grow">{category.description}</CardDescription>
                 <Button asChild className="w-full mt-auto text-lg p-3 rounded-lg bg-primary hover:bg-primary/90">
                   <Link href={category.path}>
@@ -56,3 +56,4 @@ export default function LessonsPage() {
     </>
   );
 }
+
