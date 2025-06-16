@@ -8,7 +8,7 @@ import Image from 'next/image';
 
 const games = [
   { id: 'word-completion', title: 'Completar la Palabra', description: 'Rellena las letras que faltan para completar palabras en Kichwa.', icon: Edit3, image: 'https://i.imgur.com/3ObhAs5.png', dataAiHint: 'kichwa word puzzle letter', path: '/games/word-completion' },
-  { id: 'sentence-order', title: 'Ordenar la Frase', description: 'Ordena las palabras para formar frases correctas en Kichwa.', icon: Puzzle, image: 'https://placehold.co/300x150.png', dataAiHint: 'kichwa sentence structure blocks', path: '/games/sentence-order' },
+  { id: 'sentence-order', title: 'Ordenar la Frase', description: 'Ordena las palabras para formar frases correctas en Kichwa.', icon: Puzzle, image: 'https://i.imgur.com/t3Ux9NV.jpeg', dataAiHint: 'kichwa sentence structure blocks', path: '/games/sentence-order' },
 ];
 
 export default function GamesPage() {
