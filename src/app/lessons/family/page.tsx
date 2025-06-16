@@ -34,7 +34,15 @@ export default function LessonFamilyPage() {
   const [characterMood, setCharacterMood] = useState<'idle' | 'correct' | 'incorrect' | 'completed'>('idle');
 
   const playAudio = (src: string) => {
-    alert(`Reproduciendo audio desde: ${src} (Marcador de posición)`);
+    if (src && src !== '/audio/placeholder.mp3') {
+      const audio = new Audio(src);
+      audio.play().catch(error => {
+        console.error("Error al reproducir audio:", error);
+        alert("No se pudo reproducir el audio. Verifica la ruta del archivo y la consola.");
+      });
+    } else {
+      alert("Audio no disponible para esta palabra.");
+    }
   };
 
   return (
@@ -84,7 +92,7 @@ export default function LessonFamilyPage() {
           ))}
         </div>
         <p className="text-center mt-8 text-sm text-muted-foreground">
-          (La reproducción de audio es un marcador de posición.)
+          (Asegúrate de que los archivos de audio existan en las rutas especificadas en 'public'.)
         </p>
       </main>
     </>

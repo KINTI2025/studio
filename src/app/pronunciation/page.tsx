@@ -18,9 +18,15 @@ const pronunciationItems = [
 
 export default function PronunciationPage() {
   const playAudio = (src: string) => {
-    // En una aplicación real, aquí se usaría el API de Audio de HTML5 para reproducir el sonido.
-    // new Audio(src).play();
-    alert(`Intentando reproducir audio desde: ${src} (Marcador de posición - el archivo de audio real necesitaría existir en esta ruta)`);
+    if (src && !src.includes('placeholder.mp3')) { // Evita reproducir placeholder si aún existe
+      const audio = new Audio(src);
+      audio.play().catch(error => {
+        console.error("Error al reproducir audio:", error);
+        alert("No se pudo reproducir el audio. Verifica la ruta del archivo y la consola.");
+      });
+    } else {
+      alert("Audio no disponible para esta palabra o es un marcador de posición.");
+    }
   };
 
   return (
@@ -58,7 +64,7 @@ export default function PronunciationPage() {
           ))}
         </div>
         <p className="text-center mt-8 text-sm text-muted-foreground">
-          (La reproducción de audio es un marcador de posición. Necesitarías agregar los archivos .mp3 reales en la carpeta `public/audio/pronunciation/` para que funcionen).
+          (Asegúrate de que los archivos de audio existan en las rutas especificadas en 'public/audio/pronunciation/'.)
         </p>
       </main>
     </>
