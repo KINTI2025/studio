@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -23,10 +24,9 @@ export function SiteHeader() {
   const handleLogout = async () => {
     try {
       await signOut(auth);
-      router.push('/'); // O a la página de login
+      router.push('/'); 
     } catch (error) {
       console.error("Error al cerrar sesión:", error);
-      // Podrías mostrar un toast de error aquí
     }
   };
 
@@ -45,11 +45,16 @@ export function SiteHeader() {
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="flex items-center gap-2 px-3">
                   <UserCircle className="h-6 w-6" />
-                  <span className="hidden sm:inline">{user.email}</span>
+                  <span className="hidden sm:inline">
+                    {user.displayName || user.email || "Usuario"}
+                  </span>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
-                <DropdownMenuLabel>Mi Cuenta</DropdownMenuLabel>
+                <DropdownMenuLabel>
+                  {user.displayName ? `Cuenta de ${user.displayName}` : "Mi Cuenta"}
+                </DropdownMenuLabel>
+                {user.email && <DropdownMenuLabel className="text-xs font-normal text-muted-foreground -mt-2 mb-1">{user.email}</DropdownMenuLabel>}
                 <DropdownMenuSeparator />
                 {/* <DropdownMenuItem onClick={() => router.push('/profile')}>Perfil</DropdownMenuItem> */}
                 {/* <DropdownMenuItem onClick={() => router.push('/settings')}>Configuración</DropdownMenuItem> */}
