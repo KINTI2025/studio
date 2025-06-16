@@ -7,7 +7,7 @@ import { Gamepad2, Puzzle, Edit3, HomeIcon, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 
 const games = [
-  { id: 'word-completion', title: 'Completar la Palabra', description: 'Rellena las letras que faltan para completar palabras en Kichwa.', icon: Edit3, image: 'https://placehold.co/300x150.png', dataAiHint: 'kichwa word puzzle letter', path: '/games/word-completion' },
+  { id: 'word-completion', title: 'Completar la Palabra', description: 'Rellena las letras que faltan para completar palabras en Kichwa.', icon: Edit3, image: 'https://i.imgur.com/3ObhAs5.png', dataAiHint: 'kichwa word puzzle letter', path: '/games/word-completion' },
   { id: 'sentence-order', title: 'Ordenar la Frase', description: 'Ordena las palabras para formar frases correctas en Kichwa.', icon: Puzzle, image: 'https://placehold.co/300x150.png', dataAiHint: 'kichwa sentence structure blocks', path: '/games/sentence-order' },
 ];
 
@@ -36,7 +36,15 @@ export default function GamesPage() {
             const IconComponent = game.icon;
             return (
               <Card key={game.id} className="shadow-lg hover:shadow-xl transition-shadow duration-300 rounded-xl overflow-hidden flex flex-col">
-                <Image src={game.image} alt={game.title} width={300} height={150} className="w-full h-48 object-cover" data-ai-hint={game.dataAiHint} />
+                <Image 
+                  src={game.image} 
+                  alt={game.title} 
+                  width={300} 
+                  height={150} 
+                  className="w-full h-48 object-cover" 
+                  data-ai-hint={game.dataAiHint}
+                  unoptimized={game.image.includes('imgur.com')} 
+                />
                 <CardHeader className="p-6">
                   <div className="flex items-center mb-2">
                     <IconComponent className="h-8 w-8 text-accent mr-3" />
