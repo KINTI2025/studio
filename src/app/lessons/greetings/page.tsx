@@ -19,7 +19,7 @@ const vocabulary: LessonWord[] = [
   { kichwa: 'Kawsankichu?', meaning: '¿Cómo estás?', audioSrc: '/audio/greetings/Kawsankichu.mp3' },
   { kichwa: 'Ñukaka alli kani', meaning: 'Estoy bien', audioSrc: '/audio/greetings/Ñukaka_alli_kani.mp3' },
   { kichwa: 'Ñukaka manan alli kani', meaning: 'No estoy bien', audioSrc: '/audio/greetings/Ñukaka_manan_alli_kani.mp3' },
-  { kichwa: 'Alli shamushka', meaning: 'Bienvenido/a', audioSrc: '/audio/greetings/Alli_sham.mp3' },
+  { kichwa: 'Alli shamushka', meaning: 'Bienvenido/a', audioSrc: '/audio/greetings/Alli_shamushka.mp3' },
   { kichwa: 'Shuk punchapi rikukama', meaning: 'Hasta mañana', audioSrc: '/audio/placeholder.mp3' },
   { kichwa: 'Tupananchiskama', meaning: 'Hasta luego', audioSrc: '/audio/greetings/Tupananchiskama.mp3' },
   { kichwa: 'Suma kawsay', meaning: 'Buena vida / vivir bien', audioSrc: '/audio/greetings/Suma_kawsay.mp3' },
