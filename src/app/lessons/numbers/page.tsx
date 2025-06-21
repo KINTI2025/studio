@@ -13,21 +13,21 @@ import { QuizInteractive } from '@/components/QuizInteractive';
 const lessonId = "numbers";
 const lessonTitle = "🔢 Números y conteo";
 const vocabulary: LessonWord[] = [
-  { kichwa: 'Shuk', meaning: 'Uno', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Ishkay', meaning: 'Dos', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Kimsa', meaning: 'Tres', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Chusku', meaning: 'Cuatro', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Pichka', meaning: 'Cinco', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Sukta', meaning: 'Seis', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Kanchis', meaning: 'Siete', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Pusak', meaning: 'Ocho', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Iskun', meaning: 'Nueve', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Chunka', meaning: 'Diez', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Chunka shuk', meaning: 'Once', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Chunka ishkay', meaning: 'Doce', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Ishkay chunka', meaning: 'Veinte', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Pachak', meaning: 'Cien', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Waranka', meaning: 'Mil', audioSrc: '/audio/placeholder.mp3' },
+  { kichwa: 'Shuk', meaning: 'Uno', audioSrc: '/audio/numbers/uno.mp3' },
+  { kichwa: 'Ishkay', meaning: 'Dos', audioSrc: '/audio/numbers/dos.mp3' },
+  { kichwa: 'Kimsa', meaning: 'Tres', audioSrc: '/audio/numbers/tres.mp3' },
+  { kichwa: 'Chusku', meaning: 'Cuatro', audioSrc: '/audio/numbers/4.mp3' },
+  { kichwa: 'Pichka', meaning: 'Cinco', audioSrc: '/audio/numbers/5.mp3' },
+  { kichwa: 'Sukta', meaning: 'Seis', audioSrc: '/audio/numbers/6.mp3' },
+  { kichwa: 'Kanchis', meaning: 'Siete', audioSrc: '/audio/numbers/7.mp3' },
+  { kichwa: 'Pusak', meaning: 'Ocho', audioSrc: '/audio/numbers/8.mp3' },
+  { kichwa: 'Iskun', meaning: 'Nueve', audioSrc: '/audio/numbers/9.mp3' },
+  { kichwa: 'Chunka', meaning: 'Diez', audioSrc: '/audio/numbers/10.mp3' },
+  { kichwa: 'Chunka shuk', meaning: 'Once', audioSrc: '/audio/numbers/11.mp3' },
+  { kichwa: 'Chunka ishkay', meaning: 'Doce', audioSrc: '/audio/numbers/doce.mp3' },
+  { kichwa: 'Ishkay chunka', meaning: 'Veinte', audioSrc: '/audio/numbers/20.mp3' },
+  { kichwa: 'Pachak', meaning: 'Cien', audioSrc: '/audio/numbers/100.mp3' },
+  { kichwa: 'Waranka', meaning: 'Mil', audioSrc: '/audio/numbers/1000.mp3' },
 ];
 
 export default function LessonNumbersPage() {
