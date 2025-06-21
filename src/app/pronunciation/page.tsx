@@ -1,11 +1,12 @@
 
 "use client";
 
+import { useState, useRef } from 'react';
 import { SiteHeader } from '@/components/SiteHeader';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { Voicemail, PlayCircle, HomeIcon } from 'lucide-react'; // Voicemail as placeholder icon
+import { Voicemail, PlayCircle, HomeIcon, PauseCircle } from 'lucide-react'; 
 
 const pronunciationItems = [
   { id: 'alli-puncha', kichwa: 'Alli puncha', meaning: 'Buen día', audioSrc: '/audio/pronunciation/alli_puncha.mp3' },
@@ -17,13 +18,38 @@ const pronunciationItems = [
 ];
 
 export default function PronunciationPage() {
+  const [playingAudio, setPlayingAudio] = useState<string | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
   const playAudio = (src: string) => {
-    if (src && !src.includes('placeholder.mp3')) { // Evita reproducir placeholder si aún existe
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.onended = null;
+    }
+
+    if (playingAudio === src) {
+      setPlayingAudio(null);
+      audioRef.current = null;
+      return;
+    }
+    
+    if (src && !src.includes('placeholder.mp3')) {
       const audio = new Audio(src);
+      audioRef.current = audio;
+      
+      audio.onended = () => {
+        setPlayingAudio(null);
+        audioRef.current = null;
+      };
+
       audio.play().catch(error => {
         console.error("Error al reproducir audio:", error);
         alert("No se pudo reproducir el audio. Verifica la ruta del archivo y la consola.");
+        setPlayingAudio(null);
+        audioRef.current = null;
       });
+      
+      setPlayingAudio(src);
     } else {
       alert("Audio no disponible para esta palabra o es un marcador de posición.");
     }
@@ -57,7 +83,11 @@ export default function PronunciationPage() {
                   <p className="text-sm text-muted-foreground">{item.meaning}</p>
                 </div>
                 <Button variant="ghost" size="icon" onClick={() => playAudio(item.audioSrc)} aria-label={`Reproducir pronunciación para ${item.kichwa}`}>
-                  <PlayCircle className="h-8 w-8 text-orange-500 hover:text-orange-600" />
+                  {playingAudio === item.audioSrc ? (
+                    <PauseCircle className="h-8 w-8 text-orange-500 hover:text-orange-600" />
+                  ) : (
+                    <PlayCircle className="h-8 w-8 text-orange-500 hover:text-orange-600" />
+                  )}
                 </Button>
               </CardContent>
             </Card>
