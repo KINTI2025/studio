@@ -13,21 +13,21 @@ import { QuizInteractive } from '@/components/QuizInteractive';
 const lessonId = "family";
 const lessonTitle = "👨‍👩‍👧‍👦 Miembros de la familia";
 const vocabulary: LessonWord[] = [
-  { kichwa: 'Yaya', meaning: 'Papá', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Mama', meaning: 'Mamá', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Wawa', meaning: 'Niño/a o bebé', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Tayta', meaning: 'Padre (forma respetuosa)', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Ñaña', meaning: 'Hermana (de mujer)', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Turi', meaning: 'Hermano (de mujer)', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Wawa ñaña', meaning: 'Hermana menor', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Wawa turi', meaning: 'Hermano menor', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Kuri', meaning: 'Hijo', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Ususi', meaning: 'Hija', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Achik mama', meaning: 'Abuela', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Hatun yaya', meaning: 'Abuelo', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Churi', meaning: 'Hijo (varón)', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Warmi wawa', meaning: 'Niña', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Kari wawa', meaning: 'Niño', audioSrc: '/audio/placeholder.mp3' },
+  { kichwa: 'Yaya', meaning: 'Papá', audioSrc: '/audio/family/yaya.mp3' },
+  { kichwa: 'Mama', meaning: 'Mamá', audioSrc: '/audio/family/mama.mp3' },
+  { kichwa: 'Wawa', meaning: 'Niño/a o bebé', audioSrc: '/audio/family/wawa.mp3' },
+  { kichwa: 'Tayta', meaning: 'Padre (forma respetuosa)', audioSrc: '/audio/family/tayta.mp3' },
+  { kichwa: 'Ñaña', meaning: 'Hermana (de mujer)', audioSrc: '/audio/family/ñaña.mp3' },
+  { kichwa: 'Turi', meaning: 'Hermano (de mujer)', audioSrc: '/audio/family/turi.mp3' },
+  { kichwa: 'Wawa ñaña', meaning: 'Hermana menor', audioSrc: '/audio/family/wawa_ñaña.mp3' },
+  { kichwa: 'Wawa turi', meaning: 'Hermano menor', audioSrc: '/audio/family/wawa_turii.mp3' },
+  { kichwa: 'Kuri', meaning: 'Hijo', audioSrc: '/audio/family/kuri.mp3' },
+  { kichwa: 'Ususi', meaning: 'Hija', audioSrc: '/audio/family/ususi.mp3' },
+  { kichwa: 'Achik mama', meaning: 'Abuela', audioSrc: '/audio/family/achik_mama.mp3' },
+  { kichwa: 'Hatun yaya', meaning: 'Abuelo', audioSrc: '/audio/family/hatun_yaya.mp3' },
+  { kichwa: 'Churi', meaning: 'Hijo (varón)', audioSrc: '/audio/family/churi.mp3' },
+  { kichwa: 'Warmi wawa', meaning: 'Niña', audioSrc: '/audio/family/warmi_wawa.mp3' },
+  { kichwa: 'Kari wawa', meaning: 'Niño', audioSrc: '/audio/family/kari_wawa.mp3' },
 ];
 
 export default function LessonFamilyPage() {
