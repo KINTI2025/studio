@@ -13,21 +13,21 @@ import { QuizInteractive } from '@/components/QuizInteractive';
 const lessonId = "animals";
 const lessonTitle = "🐾 Animales andinos";
 const vocabulary: LessonWord[] = [
-  { kichwa: 'Llama', meaning: 'Llama', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Alpaka', meaning: 'Alpaca', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Kuntur', meaning: 'Cóndor', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Wiskacha', meaning: 'Vizcacha', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Taruka', meaning: 'Venado andino', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Atallku', meaning: 'Zorro andino', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Ukucha', meaning: 'Ratón', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Yakukuru', meaning: 'Sapo', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Puma', meaning: 'Puma', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Chakra michi', meaning: 'Gato montés', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Apuchin', meaning: 'Espíritu del cóndor', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Sacha runa', meaning: 'Ser del bosque (figura mitológica)', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Añas', meaning: 'Zorrillo', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Pishtaku', meaning: 'Ser mítico (que roba grasa)', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Qinchi', meaning: 'Ave (en general)', audioSrc: '/audio/placeholder.mp3' },
+  { kichwa: 'Llama', meaning: 'Llama', audioSrc: '/audio/animals/llama.mp3' },
+  { kichwa: 'Alpaka', meaning: 'Alpaca', audioSrc: '/audio/animals/alpaka.mp3' },
+  { kichwa: 'Kuntur', meaning: 'Cóndor', audioSrc: '/audio/animals/kuntur.mp3' },
+  { kichwa: 'Wiskacha', meaning: 'Vizcacha', audioSrc: '/audio/animals/wiskacha.mp3' },
+  { kichwa: 'Taruka', meaning: 'Venado andino', audioSrc: '/audio/animals/taruka.mp3' },
+  { kichwa: 'Atallku', meaning: 'Zorro andino', audioSrc: '/audio/animals/atallku.mp3' },
+  { kichwa: 'Ukucha', meaning: 'Ratón', audioSrc: '/audio/animals/ukucha.mp3' },
+  { kichwa: 'Yakukuru', meaning: 'Sapo', audioSrc: '/audio/animals/yakuru.mp3' },
+  { kichwa: 'Puma', meaning: 'Puma', audioSrc: '/audio/animals/puma.mp3' },
+  { kichwa: 'Chakra michi', meaning: 'Gato montés', audioSrc: '/audio/animals/chakra_michi.mp3' },
+  { kichwa: 'Apuchin', meaning: 'Espíritu del cóndor', audioSrc: '/audio/animals/apuchin.mp3' },
+  { kichwa: 'Sacha runa', meaning: 'Ser del bosque (figura mitológica)', audioSrc: '/audio/animals/sacha_runa.mp3' },
+  { kichwa: 'Añas', meaning: 'Zorrillo', audioSrc: '/audio/animals/añas.mp3' },
+  { kichwa: 'Pishtaku', meaning: 'Ser mítico (que roba grasa)', audioSrc: '/audio/animals/pishtaku.mp3' },
+  { kichwa: 'Qinchi', meaning: 'Ave (en general)', audioSrc: '/audio/animals/quinchi.mp3' },
 ];
 
 export default function LessonAnimalsPage() {
