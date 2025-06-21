@@ -14,7 +14,7 @@ const lessonId = "greetings";
 const lessonTitle = "🌞 Saludos y frases básicas";
 const vocabulary: LessonWord[] = [
   { kichwa: 'Alli puncha', meaning: 'Buen día', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Alli chishi', meaning: 'Buenas tardes', audioSrc: '/audio/placeholder.mp3' },
+  { kichwa: 'Alli chishi', meaning: 'Buenas tardes', audioSrc: '/audio/greetings/Alli_chishi.mp3' },
   { kichwa: 'Alli tuta', meaning: 'Buenas noches', audioSrc: '/audio/placeholder.mp3' },
   { kichwa: 'Kawsankichu?', meaning: '¿Cómo estás?', audioSrc: '/audio/placeholder.mp3' },
   { kichwa: 'Ñukaka alli kani', meaning: 'Estoy bien', audioSrc: '/audio/placeholder.mp3' },
