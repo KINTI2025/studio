@@ -13,21 +13,21 @@ import { QuizInteractive } from '@/components/QuizInteractive';
 const lessonId = "culture";
 const lessonTitle = "🧭 Cultura quichua";
 const vocabulary: LessonWord[] = [
-  { kichwa: 'Ayllu', meaning: 'Comunidad', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Minga', meaning: 'Trabajo comunitario', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Tinkuy', meaning: 'Encuentro o reunión', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Chakra', meaning: 'Parcela de cultivo', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Pachamama', meaning: 'Madre Tierra', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Inti', meaning: 'Sol', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Killa', meaning: 'Luna', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Pachakuti', meaning: 'Cambio del mundo/ciclo', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Sumaq kawsay', meaning: 'Buen vivir', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Wasi', meaning: 'Casa', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Taki', meaning: 'Canto', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Yachay', meaning: 'Saber/conocimiento', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Runa', meaning: 'Persona/humano', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Apus', meaning: 'Espíritus de las montañas', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Chakana', meaning: 'Cruz andina / símbolo espiritual', audioSrc: '/audio/placeholder.mp3' },
+  { kichwa: 'Ayllu', meaning: 'Comunidad', audioSrc: '/audio/culture/ayllu.mp3' },
+  { kichwa: 'Minga', meaning: 'Trabajo comunitario', audioSrc: '/audio/culture/minga.mp3' },
+  { kichwa: 'Tinkuy', meaning: 'Encuentro o reunión', audioSrc: '/audio/culture/tinkuy.mp3' },
+  { kichwa: 'Chakra', meaning: 'Parcela de cultivo', audioSrc: '/audio/culture/chakra.mp3' },
+  { kichwa: 'Pachamama', meaning: 'Madre Tierra', audioSrc: '/audio/culture/pachamama.mp3' },
+  { kichwa: 'Inti', meaning: 'Sol', audioSrc: '/audio/culture/inti.mp3' },
+  { kichwa: 'Killa', meaning: 'Luna', audioSrc: '/audio/culture/killa.mp3' },
+  { kichwa: 'Pachakuti', meaning: 'Cambio del mundo/ciclo', audioSrc: '/audio/culture/pachakuti.mp3' },
+  { kichwa: 'Sumaq kawsay', meaning: 'Buen vivir', audioSrc: '/audio/culture/sumaq_kawsai.mp3' },
+  { kichwa: 'Wasi', meaning: 'Casa', audioSrc: '/audio/culture/wasi.mp3' },
+  { kichwa: 'Taki', meaning: 'Canto', audioSrc: '/audio/culture/taki.mp3' },
+  { kichwa: 'Yachay', meaning: 'Saber/conocimiento', audioSrc: '/audio/culture/yachay.mp3' },
+  { kichwa: 'Runa', meaning: 'Persona/humano', audioSrc: '/audio/culture/runa.mp3' },
+  { kichwa: 'Apus', meaning: 'Espíritus de las montañas', audioSrc: '/audio/culture/apus.mp3' },
+  { kichwa: 'Chakana', meaning: 'Cruz andina / símbolo espiritual', audioSrc: '/audio/culture/chakana.mp3' },
 ];
 
 export default function LessonCulturePage() {
