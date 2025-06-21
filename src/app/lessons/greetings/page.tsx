@@ -13,21 +13,21 @@ import { QuizInteractive } from '@/components/QuizInteractive';
 const lessonId = "greetings";
 const lessonTitle = "🌞 Saludos y frases básicas";
 const vocabulary: LessonWord[] = [
-  { kichwa: 'Alli puncha', meaning: 'Buen día', audioSrc: '/audio/placeholder.mp3' },
+  { kichwa: 'Alli puncha', meaning: 'Buen día', audioSrc: '/audio/greetings/alli_puncha.mp3' },
   { kichwa: 'Alli chishi', meaning: 'Buenas tardes', audioSrc: '/audio/greetings/Alli_chishi.mp3' },
-  { kichwa: 'Alli tuta', meaning: 'Buenas noches', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Kawsankichu?', meaning: '¿Cómo estás?', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Ñukaka alli kani', meaning: 'Estoy bien', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Ñukaka manan alli kani', meaning: 'No estoy bien', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Alli shamushka', meaning: 'Bienvenido/a', audioSrc: '/audio/placeholder.mp3' },
+  { kichwa: 'Alli tuta', meaning: 'Buenas noches', audioSrc: '/audio/greetings/Alli_tuta.mp3' },
+  { kichwa: 'Kawsankichu?', meaning: '¿Cómo estás?', audioSrc: '/audio/greetings/Kawsankichu.mp3' },
+  { kichwa: 'Ñukaka alli kani', meaning: 'Estoy bien', audioSrc: '/audio/greetings/Ñukaka_alli_kani.mp3' },
+  { kichwa: 'Ñukaka manan alli kani', meaning: 'No estoy bien', audioSrc: '/audio/greetings/Ñukaka_manan_alli_kani.mp3' },
+  { kichwa: 'Alli shamushka', meaning: 'Bienvenido/a', audioSrc: '/audio/greetings/Alli_sham.mp3' },
   { kichwa: 'Shuk punchapi rikukama', meaning: 'Hasta mañana', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Tupananchiskama', meaning: 'Hasta luego', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Suma kawsay', meaning: 'Buena vida / vivir bien', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Yupaychani', meaning: 'Gracias', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Ama shina', meaning: 'No es así', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Rikuy', meaning: 'Mira', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Shamuway', meaning: 'Ven', audioSrc: '/audio/placeholder.mp3' },
-  { kichwa: 'Ñukaka shutika ...', meaning: 'Mi nombre es...', audioSrc: '/audio/placeholder.mp3' },
+  { kichwa: 'Tupananchiskama', meaning: 'Hasta luego', audioSrc: '/audio/greetings/Tupananchiskama.mp3' },
+  { kichwa: 'Suma kawsay', meaning: 'Buena vida / vivir bien', audioSrc: '/audio/greetings/Suma_kawsay.mp3' },
+  { kichwa: 'Yupaychani', meaning: 'Gracias', audioSrc: '/audio/greetings/Yupaychani.mp3' },
+  { kichwa: 'Ama shina', meaning: 'No es así', audioSrc: '/audio/greetings/Ama_shina.mp3' },
+  { kichwa: 'Rikuy', meaning: 'Mira', audioSrc: '/audio/greetings/Rikuy.mp3' },
+  { kichwa: 'Shamuway', meaning: 'Ven', audioSrc: '/audio/greetings/Shamuway.mp3' },
+  { kichwa: 'Ñukaka shutika ...', meaning: 'Mi nombre es...', audioSrc: '/audio/greetings/Ñukaka_shutika.mp3' },
 ];
 
 export default function LessonGreetingsPage() {
