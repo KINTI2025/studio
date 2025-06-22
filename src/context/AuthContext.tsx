@@ -30,7 +30,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return (
       <div className="flex justify-center items-center min-h-screen">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
-        <p className="ml-4 text-xl">Cargando Kichwa Kuntur...</p>
+        <p className="ml-4 text-xl">Cargando Kinti...</p>
       </div>
     );
   }

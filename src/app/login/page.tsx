@@ -73,7 +73,7 @@ export default function LoginPage() {
           <CardHeader className="text-center">
             <LogIn className="h-12 w-12 mx-auto text-primary mb-3" />
             <CardTitle className="font-headline text-3xl text-primary">Iniciar sesión</CardTitle>
-            <CardDescription>Accede a tu cuenta de Kichwa Kuntur.</CardDescription>
+            <CardDescription>Accede a tu cuenta de Kinti.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">

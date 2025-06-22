@@ -19,10 +19,10 @@ export default function HomePage() {
         <div className="flex flex-col items-center text-center mb-10">
           <KunturinMascot size={150} className="mb-6" />
           <h1 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-2">
-            ¡Allinllachu! ¡Bienvenido a Kichwa Kuntur!
+            ¡Allinllachu! ¡Bienvenido a Kinti!
           </h1>
           <p className="text-lg md:text-xl text-foreground/80 max-w-2xl">
-            Kunturín está emocionado de guiarte en tu viaje para aprender Kichwa. ¡Exploremos juntos las maravillas de las lenguas andinas!
+            Kinti está emocionado de guiarte en tu viaje para aprender Kichwa. ¡Exploremos juntos las maravillas de las lenguas andinas!
           </p>
         </div>
 
@@ -61,7 +61,7 @@ export default function HomePage() {
         )}
       </main>
       <footer className="py-6 text-center text-sm text-muted-foreground">
-        © {new Date().getFullYear()} Kichwa Kuntur. ¡Aprendamos y preservemos nuestras lenguas!
+        © {new Date().getFullYear()} Kinti. ¡Aprendamos y preservemos nuestras lenguas!
       </footer>
     </>
   );
@@ -88,10 +88,10 @@ export default function StoryTimePage() {
             </Link>
           </Button>
         </div>
-        <h1 className="font-headline text-4xl font-bold text-primary mb-8 text-center">Cuentos con Kunturín</h1>
+        <h1 className="font-headline text-4xl font-bold text-primary mb-8 text-center">Cuentos con Kinti</h1>
         <div className="text-center">
           <Image src="https://placehold.co/600x400.png" alt="Marcador de posición de cuento" width={600} height={400} className="mx-auto rounded-lg shadow-md mb-4" data-ai-hint="andean children story illustration" />
-          <p className="text-lg text-foreground/80">¡Kunturín tiene muchas historias emocionantes para compartir! Próximamente...</p>
+          <p className="text-lg text-foreground/80">¡Kinti tiene muchas historias emocionantes para compartir! Próximamente...</p>
         </div>
       </main>
     </>

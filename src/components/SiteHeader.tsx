@@ -2,7 +2,8 @@
 "use client";
 
 import Link from 'next/link';
-import { Bird, LogOut, UserCircle } from 'lucide-react';
+import Image from 'next/image';
+import { LogOut, UserCircle } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { auth } from '@/lib/firebase';
 import { signOut } from 'firebase/auth';
@@ -34,8 +35,16 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 max-w-screen-2xl items-center justify-between">
         <Link href="/" className="flex items-center space-x-2">
-          <Bird className="h-8 w-8 text-primary" data-ai-hint="condor logo" />
-          <span className="font-headline text-2xl font-bold text-primary">Kichwa Kuntur</span>
+          <Image
+            src="https://i.imgur.com/36ILeQt.png"
+            alt="Kinti Logo"
+            width={32}
+            height={32}
+            className="h-8 w-8"
+            data-ai-hint="hummingbird logo"
+            unoptimized={true}
+          />
+          <span className="font-headline text-2xl font-bold text-primary">Kinti</span>
         </Link>
         <nav className="flex items-center space-x-2">
           {loading ? (
