@@ -88,11 +88,11 @@ export function QuizInteractive({ lessonId, lessonTitle, vocabulary, setCharacte
       <Card className="shadow-xl rounded-xl">
         <CardHeader>
           <CardTitle className="font-headline text-2xl text-primary flex items-center">
-             <Lightbulb className="h-8 w-8 mr-3 text-accent" /> ¡Practica con Kunturín!
+             <Lightbulb className="h-8 w-8 mr-3 text-accent" /> ¡Practica con Kinti!
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <p>Kunturín está preparando las preguntas...</p>
+          <p>Kinti está preparando las preguntas...</p>
         </CardContent>
       </Card>
     );
@@ -158,7 +158,7 @@ export function QuizInteractive({ lessonId, lessonTitle, vocabulary, setCharacte
       </CardHeader>
       <CardContent className="space-y-3">
         {currentQuestion.options.map((option, index) => {
-          let buttonClasses = "w-full justify-start text-left p-4 text-md rounded-lg h-auto min-h-[60px] transition-all duration-300 ease-in-out flex items-center";
+          let buttonClasses = "w-full justify-start text-left p-4 text-base rounded-lg h-auto min-h-[60px] transition-all duration-300 ease-in-out flex items-center";
           let icon = null;
 
           if (showFeedback) {
