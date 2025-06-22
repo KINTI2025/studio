@@ -9,12 +9,12 @@ import Link from 'next/link';
 import { Voicemail, PlayCircle, HomeIcon, PauseCircle } from 'lucide-react'; 
 
 const pronunciationItems = [
-  { id: 'alli-puncha', kichwa: 'Alli puncha', meaning: 'Buen día', audioSrc: '/audio/pronunciation/alli_puncha.mp3' },
-  { id: 'yupaychani', kichwa: 'Yupaychani', meaning: 'Gracias', audioSrc: '/audio/pronunciation/yupaychani.mp3' },
-  { id: 'ari', kichwa: 'Ari', meaning: 'Sí', audioSrc: '/audio/pronunciation/ari.mp3' },
-  { id: 'mana', kichwa: 'Mana', meaning: 'No', audioSrc: '/audio/pronunciation/mana.mp3' },
-  { id: 'allku', kichwa: 'Allku', meaning: 'Perro', audioSrc: '/audio/pronunciation/allku.mp3' },
-  { id: 'kuntur', kichwa: 'Kuntur', meaning: 'Cóndor', audioSrc: '/audio/pronunciation/kuntur.mp3' },
+  { id: 'alli-puncha', kichwa: 'Alli puncha', meaning: 'Buen día', audioSrc: '/audio/placeholder.mp3' },
+  { id: 'yupaychani', kichwa: 'Yupaychani', meaning: 'Gracias', audioSrc: '/audio/pronunciacion/Yupaychani.mp3' },
+  { id: 'ari', kichwa: 'Ari', meaning: 'Sí', audioSrc: '/audio/pronunciacion/ari.mp3' },
+  { id: 'mana', kichwa: 'Mana', meaning: 'No', audioSrc: '/audio/pronunciacion/mana.mp3' },
+  { id: 'allku', kichwa: 'Allku', meaning: 'Perro', audioSrc: '/audio/pronunciacion/Allku.mp3' },
+  { id: 'kuntur', kichwa: 'Kuntur', meaning: 'Cóndor', audioSrc: '/audio/pronunciacion/Kuntur.mp3' },
 ];
 
 export default function PronunciationPage() {
@@ -94,7 +94,7 @@ export default function PronunciationPage() {
           ))}
         </div>
         <p className="text-center mt-8 text-sm text-muted-foreground">
-          (Asegúrate de que los archivos de audio existan en las rutas especificadas en 'public/audio/pronunciation/'.)
+          (Asegúrate de que los archivos de audio existan en las rutas especificadas en 'public/audio/pronunciacion/'.)
         </p>
       </main>
     </>
