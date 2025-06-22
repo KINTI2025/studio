@@ -9,7 +9,7 @@ import Link from 'next/link';
 import { Voicemail, PlayCircle, HomeIcon, PauseCircle } from 'lucide-react'; 
 
 const pronunciationItems = [
-  { id: 'alli-puncha', kichwa: 'Alli puncha', meaning: 'Buen día', audioSrc: '/audio/placeholder.mp3' },
+  { id: 'alli-puncha', kichwa: 'Alli puncha', meaning: 'Buen día', audioSrc: '/audio/pronunciacion/Alli_puncha.mp3' },
   { id: 'yupaychani', kichwa: 'Yupaychani', meaning: 'Gracias', audioSrc: '/audio/pronunciacion/Yupaychani.mp3' },
   { id: 'ari', kichwa: 'Ari', meaning: 'Sí', audioSrc: '/audio/pronunciacion/ari.mp3' },
   { id: 'mana', kichwa: 'Mana', meaning: 'No', audioSrc: '/audio/pronunciacion/mana.mp3' },
