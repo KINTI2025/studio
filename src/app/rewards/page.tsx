@@ -23,10 +23,10 @@ interface RewardItem {
 }
 
 const initialRewardsData: Omit<RewardItem, 'unlocked'>[] = [
-  { id: 'costume1', title: 'Poncho Tradicional', type: 'Disfraz', icon: 'https://placehold.co/100x100.png', dataAiHint: 'andean poncho textile', unlocksAt: 1 },
-  { id: 'song1', title: 'Canción de Cuna Kichwa', type: 'Canción', icon: 'https://placehold.co/100x100.png', dataAiHint: 'music notes andean flute', unlocksAt: 2 },
-  { id: 'story1', title: 'El Cóndor y la Pastora', type: 'Cuento', icon: 'https://placehold.co/100x100.png', dataAiHint: 'andean legend illustration', unlocksAt: 3 },
-  { id: 'game1', title: 'Juego de Memoria Extra', type: 'Juego Extra', icon: 'https://placehold.co/100x100.png', dataAiHint: 'game controller bonus', unlocksAt: 4 },
+  { id: 'story1', title: 'El Cóndor y la Pastora', type: 'Cuento', icon: 'https://placehold.co/100x100.png', dataAiHint: 'andean legend illustration', unlocksAt: 1 },
+  { id: 'game1', title: 'Juego de Memoria Extra', type: 'Juego Extra', icon: 'https://placehold.co/100x100.png', dataAiHint: 'game controller bonus', unlocksAt: 2 },
+  { id: 'costume1', title: 'Poncho Tradicional', type: 'Disfraz', icon: 'https://placehold.co/100x100.png', dataAiHint: 'andean poncho textile', unlocksAt: 3 },
+  { id: 'song1', title: 'Canción de Cuna Kichwa', type: 'Canción', icon: 'https://placehold.co/100x100.png', dataAiHint: 'music notes andean flute', unlocksAt: 4 },
   { id: 'costume2', title: 'Traje de Inti Raymi', type: 'Disfraz', icon: 'https://placehold.co/100x100.png', dataAiHint: 'inti raymi costume', unlocksAt: 5 },
 ];
 
