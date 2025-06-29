@@ -93,7 +93,7 @@ export default function LessonAnimalsPage() {
         </div>
 
         <div className="flex flex-col md:flex-row items-start gap-8 p-6">
-          <AnimatedCharacter mood={characterMood} className="w-full md:w-1/3 sticky top-24" />
+          <AnimatedCharacter mood={characterMood} className="w-full md:w-1/3 md:sticky top-24" />
           <div className="flex-1 space-y-6">
             <QuizInteractive lessonId={lessonId} lessonTitle={lessonTitle} vocabulary={vocabulary} setCharacterMood={setCharacterMood} />
           </div>
