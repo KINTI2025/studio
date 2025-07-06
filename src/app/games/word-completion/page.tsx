@@ -20,14 +20,18 @@ interface WordChallenge {
 }
 
 const wordChallenges: WordChallenge[] = [
-  { id: 'kuntur', kichwa: 'Kuntur', incomplete: 'K_nt_r', hint: 'Ave grande de los Andes, símbolo de poder.' },
-  { id: 'allku', kichwa: 'Allku', incomplete: 'A_lk_', hint: 'El mejor amigo del hombre, en Kichwa.' },
-  { id: 'puncha', kichwa: 'Puncha', incomplete: 'P_n_ha', hint: 'Lo que nos ilumina durante el día.' },
-  { id: 'inti', kichwa: 'Inti', incomplete: 'I_t_', hint: 'El astro rey, adorado por culturas andinas.' },
-  { id: 'mishki', kichwa: 'Mishki', incomplete: 'M_sh_i', hint: 'Algo que sabe muy dulce.' },
-  { id: 'wasi', kichwa: 'Wasi', incomplete: 'W_s_', hint: 'Lugar donde vivimos.' },
-  { id: 'yaku', kichwa: 'Yaku', incomplete: 'Ya_u', hint: 'Elemento vital, transparente e inodoro.' },
+  { id: 'yupaychani', kichwa: 'Yupaychani', incomplete: 'Y_p_ych_ni', hint: 'Forma de agradecer (de la lección de Saludos).' },
+  { id: 'tupananchiskama', kichwa: 'Tupananchiskama', incomplete: 'T_p_n_nch_sk_m_', hint: 'Forma de despedirse, hasta luego (de la lección de Saludos).'},
+  { id: 'ishkay', kichwa: 'Ishkay', incomplete: 'Ishk_y', hint: 'El número dos (de la lección de Números).' },
+  { id: 'chunka', kichwa: 'Chunka', incomplete: 'Ch_nk_', hint: 'El número diez (de la lección de Números).' },
+  { id: 'alpaka', kichwa: 'Alpaka', incomplete: 'Alp_k_', hint: 'Un camélido andino domesticado (de la lección de Animales).' },
+  { id: 'llama', kichwa: 'Llama', incomplete: 'Ll_m_', hint: 'Otro camélido andino, más grande (de la lección de Animales).'},
+  { id: 'yaya', kichwa: 'Yaya', incomplete: 'Y_y_', hint: 'Forma de decir papá (de la lección de Familia).' },
+  { id: 'ñaña', kichwa: 'Ñaña', incomplete: 'Ñ_ñ_', hint: 'Hermana (entre mujeres) (de la lección de Familia).' },
+  { id: 'pachamama', kichwa: 'Pachamama', incomplete: 'P_ch_m_m_', hint: 'Madre Tierra (de la lección de Cultura).' },
+  { id: 'ayllu', kichwa: 'Ayllu', incomplete: 'A_ll_', hint: 'Significa comunidad o familia extendida (de la lección de Cultura).'},
 ];
+
 
 function getRandomWord(currentWordId?: string): WordChallenge {
   let availableWords = wordChallenges;

@@ -20,12 +20,18 @@ interface SentenceChallenge {
 }
 
 const sentenceChallenges: SentenceChallenge[] = [
-  { id: 'saludo1', kichwaCorrect: 'Alli puncha kachun', words: ['Alli', 'puncha', 'kachun'], shuffledWords: [], hint: 'Que tengas un buen día.' },
-  { id: 'pregunta1', kichwaCorrect: 'Imaynalla kanki', words: ['Imaynalla', 'kanki'], shuffledWords: [], hint: '¿Cómo estás?' },
-  { id: 'respuesta1', kichwaCorrect: 'Ñukaka allillami kani', words: ['Ñukaka', 'allillami', 'kani'], shuffledWords: [], hint: 'Yo estoy bien.' },
-  { id: 'despedida1', kichwaCorrect: 'Tupananchiskama pani', words: ['Tupananchiskama', 'pani'], shuffledWords: [], hint: 'Hasta luego hermana (dicho por hombre).' },
-  { id: 'animal1', kichwaCorrect: 'Allkuka sacha ukupimi purin', words: ['Allkuka', 'sacha', 'ukupimi', 'purin'], shuffledWords: [], hint: 'El perro camina en el monte.' },
+  { id: 'saludo1', kichwaCorrect: 'Alli puncha kachun', words: ['Alli', 'puncha', 'kachun'], shuffledWords: [], hint: 'Que tengas un buen día (de la lección de Saludos).' },
+  { id: 'pregunta1', kichwaCorrect: 'Imaynalla kanki', words: ['Imaynalla', 'kanki'], shuffledWords: [], hint: '¿Cómo estás? (de la lección de Saludos).' },
+  { id: 'numero1', kichwaCorrect: 'Chusku wawa kan', words: ['Chusku', 'wawa', 'kan'], shuffledWords: [], hint: 'Hay cuatro niños (de la lección de Números).'},
+  { id: 'numero2', kichwaCorrect: 'Pichka llama purin', words: ['Pichka', 'llama', 'purin'], shuffledWords: [], hint: 'Cinco llamas caminan (de la lección de Números y Animales).'},
+  { id: 'animal1', kichwaCorrect: 'Puma sachapi kawsan', words: ['Puma', 'sachapi', 'kawsan'], shuffledWords: [], hint: 'El puma vive en la selva (de la lección de Animales).' },
+  { id: 'animal2', kichwaCorrect: 'Atallku ukuchata mikun', words: ['Atallku', 'ukuchata', 'mikun'], shuffledWords: [], hint: 'El zorro andino come ratón (de la lección de Animales).'},
+  { id: 'familia1', kichwaCorrect: 'Ñuka mama shumaqmi', words: ['Ñuka', 'mama', 'shumaqmi'], shuffledWords: [], hint: 'Mi mamá es bonita (de la lección de Familia).'},
+  { id: 'familia2', kichwaCorrect: 'Paypa yaya hatunmi', words: ['Paypa', 'yaya', 'hatunmi'], shuffledWords: [], hint: 'Su papá es grande (de la lección de Familia).'},
+  { id: 'cultura1', kichwaCorrect: 'Ayllupi minga tiyan', words: ['Ayllupi', 'minga', 'tiyan'], shuffledWords: [], hint: 'En la comunidad hay trabajo comunitario (de la lección de Cultura).'},
+  { id: 'cultura2', kichwaCorrect: 'Inti killa pachamama', words: ['Inti', 'killa', 'pachamama'], shuffledWords: [], hint: 'Sol, luna, madre tierra (de la lección de Cultura).'},
 ];
+
 
 // Función para desordenar un array
 function shuffleArray<T>(array: T[]): T[] {
@@ -234,5 +240,3 @@ export default function SentenceOrderPage() {
     </>
   );
 }
-
-    
