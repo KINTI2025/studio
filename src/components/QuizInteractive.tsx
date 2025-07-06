@@ -29,7 +29,7 @@ export function QuizInteractive({ lessonId, lessonTitle, vocabulary, setCharacte
   const totalQuestions = questions.length;
 
   const loadQuestions = useCallback(() => {
-    const newQuestions = generateQuizQuestions(vocabulary, 5); // Generar 5 preguntas
+    const newQuestions = generateQuizQuestions(vocabulary, 15); // Generar 15 preguntas
     setQuestions(newQuestions);
     setCurrentQuestionIndex(0);
     setUserSelection(null);
