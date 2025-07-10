@@ -1,6 +1,12 @@
 # Settings to manage and configure a Firebase App Hosting backend.
 # https://firebase.google.com/docs/app-hosting/configure
 
+# Allow public, unauthenticated access to the web app.
+# This is required for a public-facing website.
+# https://firebase.google.com/docs/app-hosting/manage-access#public-access
+iam:
+  allowUnauthenticated: true
+
 runConfig:
   # Increase this value if you'd like to automatically spin up
   # more instances in response to increased traffic.
