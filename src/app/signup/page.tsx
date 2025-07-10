@@ -103,7 +103,7 @@ export default function SignupPage() {
           <CardHeader className="text-center">
             <UserPlus className="h-12 w-12 mx-auto text-primary mb-3" />
             <CardTitle className="font-headline text-3xl text-primary">Crear nueva cuenta</CardTitle>
-            <CardDescription>Únete a Kinti para guardar tu progreso.</CardDescription>
+            <CardDescription>Únete a KINTI para guardar tu progreso.</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">

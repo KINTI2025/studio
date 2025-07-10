@@ -36,14 +36,14 @@ export function SiteHeader() {
         <Link href="/" className="flex items-center space-x-3">
           <Image
             src="https://i.imgur.com/36ILeQt.png"
-            alt="Kinti Logo"
+            alt="KINTI Logo"
             width={40}
             height={40}
             className="h-10 w-10 rounded-full"
             data-ai-hint="hummingbird logo"
             unoptimized={true}
           />
-          <span className="font-headline text-2xl font-bold text-primary">Kinti</span>
+          <span className="font-headline text-2xl font-bold text-primary">KINTI</span>
         </Link>
         <nav className="flex items-center space-x-2">
           {loading ? (

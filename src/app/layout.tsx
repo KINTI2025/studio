@@ -12,7 +12,7 @@ const ptSans = PT_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'Kinti - ¡Aprende Kichwa!',
+  title: 'KINTI - ¡Aprende Kichwa!',
   description: 'Una aplicación interactiva para aprender Kichwa y otras lenguas ancestrales de Ecuador.',
 };
 

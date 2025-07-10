@@ -19,10 +19,10 @@ export default function HomePage() {
         <div className="flex flex-col items-center text-center mb-10">
           <KunturinMascot size={150} className="mb-6" />
           <h1 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-2">
-            ¡Allinllachu! ¡Bienvenido a Kinti!
+            ¡Allinllachu! ¡Bienvenido a KINTI!
           </h1>
           <p className="text-lg md:text-xl text-foreground/80 max-w-2xl">
-            Kinti está emocionado de guiarte en tu viaje para aprender Kichwa. ¡Exploremos juntos las maravillas de las lenguas andinas!
+            KINTI está emocionado de guiarte en tu viaje para aprender Kichwa. ¡Exploremos juntos las maravillas de las lenguas andinas!
           </p>
         </div>
 
@@ -61,7 +61,7 @@ export default function HomePage() {
         )}
       </main>
       <footer className="py-6 text-center text-sm text-muted-foreground">
-        © {new Date().getFullYear()} Kinti. ¡Aprendamos y preservemos nuestras lenguas!
+        © {new Date().getFullYear()} KINTI. ¡Aprendamos y preservemos nuestras lenguas!
       </footer>
     </>
   );
