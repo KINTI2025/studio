@@ -18,34 +18,15 @@ function getRandomElements<T>(array: T[], count: number, exclude?: T): T[] {
   return shuffleArray(filteredArray).slice(0, count);
 }
 
-export function generateQuizQuestions(vocabulary: LessonWord[], numberOfQuestions: number = 5): QuizQuestion[] {
+export function generateQuizQuestions(vocabulary: LessonWord[], numberOfQuestions: number = 15): QuizQuestion[] {
   if (vocabulary.length === 0) return [];
 
-  const shuffledVocabulary = shuffleArray(vocabulary);
+  // Remove shuffling to maintain the original order of the vocabulary list.
+  const orderedVocabulary = vocabulary;
   const questions: QuizQuestion[] = [];
-  const usedWords: Set<string> = new Set(); 
-
-  for (let i = 0; i < Math.min(numberOfQuestions, shuffledVocabulary.length); i++) {
-    let currentWordIndex = i;
-    let correctWord = shuffledVocabulary[currentWordIndex];
-    
-    // Ensure we pick an unused word if possible
-    while (usedWords.has(correctWord.kichwa) && currentWordIndex < shuffledVocabulary.length -1) {
-        currentWordIndex++;
-        correctWord = shuffledVocabulary[currentWordIndex];
-    }
-    // If all remaining words are used, we might repeat, or break if no words left (edge case)
-    if (usedWords.has(correctWord.kichwa) && questions.length < numberOfQuestions) {
-        // This means all available unique words from this point are used.
-        // For simplicity, we might generate fewer than numberOfQuestions or reuse.
-        // Or find the first unused word from the beginning if any.
-        const fallbackWord = vocabulary.find(v => !usedWords.has(v.kichwa));
-        if (fallbackWord) correctWord = fallbackWord;
-        else if (questions.length === 0) break; // Cannot form even one question
-        else break; // Cannot form more unique questions
-    }
-
-    usedWords.add(correctWord.kichwa);
+  
+  for (let i = 0; i < Math.min(numberOfQuestions, orderedVocabulary.length); i++) {
+    const correctWord = orderedVocabulary[i];
 
     const incorrectOptionsSource = vocabulary.filter(v => v.kichwa !== correctWord.kichwa);
     let incorrectOptions = getRandomElements(incorrectOptionsSource, 3);
@@ -67,8 +48,6 @@ export function generateQuizQuestions(vocabulary: LessonWord[], numberOfQuestion
       correctAnswer: correctWord,
       questionType: questionType
     });
-
-    if (questions.length >= numberOfQuestions) break;
   }
   return questions;
 }
