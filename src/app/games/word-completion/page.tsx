@@ -20,16 +20,26 @@ interface WordChallenge {
 }
 
 const wordChallenges: WordChallenge[] = [
-  { id: 'yupaychani', kichwa: 'Yupaychani', incomplete: 'Y_p_ych_ni', hint: 'Forma de agradecer (de la lección de Saludos).' },
-  { id: 'tupananchiskama', kichwa: 'Tupananchiskama', incomplete: 'T_p_n_nch_sk_m_', hint: 'Forma de despedirse, hasta luego (de la lección de Saludos).'},
-  { id: 'ishkay', kichwa: 'Ishkay', incomplete: 'Ishk_y', hint: 'El número dos (de la lección de Números).' },
-  { id: 'chunka', kichwa: 'Chunka', incomplete: 'Ch_nk_', hint: 'El número diez (de la lección de Números).' },
-  { id: 'alpaka', kichwa: 'Alpaka', incomplete: 'Alp_k_', hint: 'Un camélido andino domesticado (de la lección de Animales).' },
-  { id: 'llama', kichwa: 'Llama', incomplete: 'Ll_m_', hint: 'Otro camélido andino, más grande (de la lección de Animales).'},
-  { id: 'yaya', kichwa: 'Yaya', incomplete: 'Y_y_', hint: 'Forma de decir papá (de la lección de Familia).' },
-  { id: 'ñaña', kichwa: 'Ñaña', incomplete: 'Ñ_ñ_', hint: 'Hermana (entre mujeres) (de la lección de Familia).' },
-  { id: 'pachamama', kichwa: 'Pachamama', incomplete: 'P_ch_m_m_', hint: 'Madre Tierra (de la lección de Cultura).' },
-  { id: 'ayllu', kichwa: 'Ayllu', incomplete: 'A_ll_', hint: 'Significa comunidad o familia extendida (de la lección de Cultura).'},
+  // Greetings (Lección 1)
+  { id: 'greetings1', kichwa: 'Alli puncha', incomplete: 'A_l_ p_n_h_', hint: 'Un saludo para la mañana.' },
+  { id: 'greetings2', kichwa: 'Alli chishi', incomplete: 'A_l_ c_i_h_', hint: 'Un saludo para la tarde.' },
+  { id: 'greetings3', kichwa: 'Alli tuta', incomplete: 'A_l_ t_t_', hint: 'Un saludo para la noche.' },
+  // Numbers (Lección 2)
+  { id: 'numbers1', kichwa: 'Shuk', incomplete: 'S_u_', hint: 'El número uno.' },
+  { id: 'numbers2', kichwa: 'Ishkay', incomplete: 'I_h_a_', hint: 'El número dos.' },
+  { id: 'numbers3', kichwa: 'Kimsa', incomplete: 'K_m_a', hint: 'El número tres.' },
+  // Animals (Lección 3)
+  { id: 'animals1', kichwa: 'Llama', incomplete: 'L_a_a', hint: 'Un camélido andino de carga.' },
+  { id: 'animals2', kichwa: 'Alpaka', incomplete: 'A_p_k_', hint: 'Un camélido andino conocido por su lana.' },
+  { id: 'animals3', kichwa: 'Kuntur', incomplete: 'K_n_u_', hint: 'El ave voladora más grande del mundo.' },
+  // Family (Lección 4)
+  { id: 'family1', kichwa: 'Yaya', incomplete: 'Y_y_', hint: 'Forma de decir papá.' },
+  { id: 'family2', kichwa: 'Mama', incomplete: 'M_m_', hint: 'Forma de decir mamá.' },
+  { id: 'family3', kichwa: 'Wawa', incomplete: 'W_w_', hint: 'Significa niño/a o bebé.' },
+  // Culture (Lección 5)
+  { id: 'culture1', kichwa: 'Ayllu', incomplete: 'A_l_u', hint: 'Significa comunidad o familia extendida.' },
+  { id: 'culture2', kichwa: 'Minga', incomplete: 'M_n_a', hint: 'Trabajo colectivo en beneficio de la comunidad.' },
+  { id: 'culture3', kichwa: 'Tinkuy', incomplete: 'T_n_u_', hint: 'Un encuentro o reunión.' },
 ];
 
 
@@ -144,7 +154,7 @@ export default function WordCompletionPage() {
                   value={userInput}
                   onChange={handleInputChange}
                   placeholder="Escribe la palabra aquí"
-                  className="text-center text-lg p-4 rounded-lg"
+                  className="text-center text-base p-4 rounded-lg"
                   disabled={showNextButton && feedback?.type === 'correct'}
                 />
               </div>

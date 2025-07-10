@@ -20,16 +20,26 @@ interface SentenceChallenge {
 }
 
 const sentenceChallenges: SentenceChallenge[] = [
-  { id: 'saludo1', kichwaCorrect: 'Alli puncha kachun', words: ['Alli', 'puncha', 'kachun'], shuffledWords: [], hint: 'Que tengas un buen día (de la lección de Saludos).' },
-  { id: 'pregunta1', kichwaCorrect: 'Imaynalla kanki', words: ['Imaynalla', 'kanki'], shuffledWords: [], hint: '¿Cómo estás? (de la lección de Saludos).' },
-  { id: 'numero1', kichwaCorrect: 'Chusku wawa kan', words: ['Chusku', 'wawa', 'kan'], shuffledWords: [], hint: 'Hay cuatro niños (de la lección de Números).'},
-  { id: 'numero2', kichwaCorrect: 'Pichka llama purin', words: ['Pichka', 'llama', 'purin'], shuffledWords: [], hint: 'Cinco llamas caminan (de la lección de Números y Animales).'},
-  { id: 'animal1', kichwaCorrect: 'Puma sachapi kawsan', words: ['Puma', 'sachapi', 'kawsan'], shuffledWords: [], hint: 'El puma vive en la selva (de la lección de Animales).' },
-  { id: 'animal2', kichwaCorrect: 'Atallku ukuchata mikun', words: ['Atallku', 'ukuchata', 'mikun'], shuffledWords: [], hint: 'El zorro andino come ratón (de la lección de Animales).'},
-  { id: 'familia1', kichwaCorrect: 'Ñuka mama shumaqmi', words: ['Ñuka', 'mama', 'shumaqmi'], shuffledWords: [], hint: 'Mi mamá es bonita (de la lección de Familia).'},
-  { id: 'familia2', kichwaCorrect: 'Paypa yaya hatunmi', words: ['Paypa', 'yaya', 'hatunmi'], shuffledWords: [], hint: 'Su papá es grande (de la lección de Familia).'},
-  { id: 'cultura1', kichwaCorrect: 'Ayllupi minga tiyan', words: ['Ayllupi', 'minga', 'tiyan'], shuffledWords: [], hint: 'En la comunidad hay trabajo comunitario (de la lección de Cultura).'},
-  { id: 'cultura2', kichwaCorrect: 'Inti killa pachamama', words: ['Inti', 'killa', 'pachamama'], shuffledWords: [], hint: 'Sol, luna, madre tierra (de la lección de Cultura).'},
+  // Greetings (Lección 1)
+  { id: 'greetings1', kichwaCorrect: 'Alli puncha', words: ['Alli', 'puncha'], shuffledWords: [], hint: 'Buen día.' },
+  { id: 'greetings2', kichwaCorrect: 'Alli chishi', words: ['Alli', 'chishi'], shuffledWords: [], hint: 'Buenas tardes.' },
+  { id: 'greetings3', kichwaCorrect: 'Alli tuta', words: ['Alli', 'tuta'], shuffledWords: [], hint: 'Buenas noches.' },
+  // Numbers (Lección 2)
+  { id: 'numbers1', kichwaCorrect: 'Shuk wawa', words: ['Shuk', 'wawa'], shuffledWords: [], hint: 'Un niño/a.' },
+  { id: 'numbers2', kichwaCorrect: 'Ishkay llama', words: ['Ishkay', 'llama'], shuffledWords: [], hint: 'Dos llamas.' },
+  { id: 'numbers3', kichwaCorrect: 'Kimsa wasi', words: ['Kimsa', 'wasi'], shuffledWords: [], hint: 'Tres casas.' },
+  // Animals (Lección 3)
+  { id: 'animals1', kichwaCorrect: 'Llama purin', words: ['Llama', 'purin'], shuffledWords: [], hint: 'La llama camina.' },
+  { id: 'animals2', kichwaCorrect: 'Alpaka mikun', words: ['Alpaka', 'mikun'], shuffledWords: [], hint: 'La alpaca come.' },
+  { id: 'animals3', kichwaCorrect: 'Kuntur munan', words: ['Kuntur', 'munan'], shuffledWords: [], hint: 'El cóndor quiere.' },
+  // Family (Lección 4)
+  { id: 'family1', kichwaCorrect: 'Ñuka yaya', words: ['Ñuka', 'yaya'], shuffledWords: [], hint: 'Mi papá.' },
+  { id: 'family2', kichwaCorrect: 'Kampa mama', words: ['Kampa', 'mama'], shuffledWords: [], hint: 'Tu mamá.' },
+  { id: 'family3', kichwaCorrect: 'Paypa wawa', words: ['Paypa', 'wawa'], shuffledWords: [], hint: 'Su niño/a.' },
+  // Culture (Lección 5)
+  { id: 'culture1', kichwaCorrect: 'Ayllu llaktan', words: ['Ayllu', 'llaktan'], shuffledWords: [], hint: 'La comunidad/pueblo.' },
+  { id: 'culture2', kichwaCorrect: 'Minga ruray', words: ['Minga', 'ruray'], shuffledWords: [], hint: 'Hacer trabajo comunitario.' },
+  { id: 'culture3', kichwaCorrect: 'Tinkuy wasi', words: ['Tinkuy', 'wasi'], shuffledWords: [], hint: 'Casa de encuentro.' },
 ];
 
 
