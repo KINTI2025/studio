@@ -20,28 +20,27 @@ interface WordChallenge {
 }
 
 const wordChallenges: WordChallenge[] = [
-  // Greetings (Lección 1)
-  { id: 'greetings1', kichwa: 'Alli puncha', incomplete: 'A_l_ p_n_h_', hint: 'Un saludo para la mañana.' },
-  { id: 'greetings2', kichwa: 'Alli chishi', incomplete: 'A_l_ c_i_h_', hint: 'Un saludo para la tarde.' },
-  { id: 'greetings3', kichwa: 'Alli tuta', incomplete: 'A_l_ t_t_', hint: 'Un saludo para la noche.' },
-  // Numbers (Lección 2)
-  { id: 'numbers1', kichwa: 'Shuk', incomplete: 'S_u_', hint: 'El número uno.' },
-  { id: 'numbers2', kichwa: 'Ishkay', incomplete: 'I_h_a_', hint: 'El número dos.' },
-  { id: 'numbers3', kichwa: 'Kimsa', incomplete: 'K_m_a', hint: 'El número tres.' },
-  // Animals (Lección 3)
-  { id: 'animals1', kichwa: 'Llama', incomplete: 'L_a_a', hint: 'Un camélido andino de carga.' },
-  { id: 'animals2', kichwa: 'Alpaka', incomplete: 'A_p_k_', hint: 'Un camélido andino conocido por su lana.' },
-  { id: 'animals3', kichwa: 'Kuntur', incomplete: 'K_n_u_', hint: 'El ave voladora más grande del mundo.' },
-  // Family (Lección 4)
+  // Lección 1: Greetings
+  { id: 'greetings1', kichwa: 'Alli puncha', incomplete: 'A__i p_nc__', hint: 'Un saludo para la mañana.' },
+  { id: 'greetings2', kichwa: 'Alli chishi', incomplete: 'A__i c_is_i', hint: 'Un saludo para la tarde.' },
+  { id: 'greetings3', kichwa: 'Alli tuta', incomplete: 'A__i t_t_', hint: 'Un saludo para la noche.' },
+  // Lección 2: Numbers
+  { id: 'numbers1', kichwa: 'Shuk', incomplete: 'S__k', hint: 'El número uno.' },
+  { id: 'numbers2', kichwa: 'Ishkay', incomplete: 'I_h_ay', hint: 'El número dos.' },
+  { id: 'numbers3', kichwa: 'Kimsa', incomplete: 'K__sa', hint: 'El número tres.' },
+  // Lección 3: Animals
+  { id: 'animals1', kichwa: 'Llama', incomplete: 'L__ma', hint: 'Un camélido andino de carga.' },
+  { id: 'animals2', kichwa: 'Alpaka', incomplete: 'A_pa_a', hint: 'Un camélido andino conocido por su lana.' },
+  { id: 'animals3', kichwa: 'Kuntur', incomplete: 'K___ur', hint: 'El ave voladora más grande del mundo.' },
+  // Lección 4: Family
   { id: 'family1', kichwa: 'Yaya', incomplete: 'Y_y_', hint: 'Forma de decir papá.' },
   { id: 'family2', kichwa: 'Mama', incomplete: 'M_m_', hint: 'Forma de decir mamá.' },
   { id: 'family3', kichwa: 'Wawa', incomplete: 'W_w_', hint: 'Significa niño/a o bebé.' },
-  // Culture (Lección 5)
-  { id: 'culture1', kichwa: 'Ayllu', incomplete: 'A_l_u', hint: 'Significa comunidad o familia extendida.' },
-  { id: 'culture2', kichwa: 'Minga', incomplete: 'M_n_a', hint: 'Trabajo colectivo en beneficio de la comunidad.' },
-  { id: 'culture3', kichwa: 'Tinkuy', incomplete: 'T_n_u_', hint: 'Un encuentro o reunión.' },
+  // Lección 5: Culture
+  { id: 'culture1', kichwa: 'Ayllu', incomplete: 'A_ll_', hint: 'Significa comunidad o familia extendida.' },
+  { id: 'culture2', kichwa: 'Minga', incomplete: 'M__ga', hint: 'Trabajo colectivo en beneficio de la comunidad.' },
+  { id: 'culture3', kichwa: 'Tinkuy', incomplete: 'T__k_y', hint: 'Un encuentro o reunión.' },
 ];
-
 
 function getRandomWord(currentWordId?: string): WordChallenge {
   let availableWords = wordChallenges;
