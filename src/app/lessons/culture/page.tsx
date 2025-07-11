@@ -11,7 +11,7 @@ import type { LessonWord } from '@/components/QuizQuestion';
 import { QuizInteractive } from '@/components/QuizInteractive';
 
 const lessonId = "culture";
-const lessonTitle = "🧭 Cultura quichua";
+const lessonTitle = "🧭 Cultura Kichwa";
 const vocabulary: LessonWord[] = [
   { kichwa: 'Ayllu', meaning: 'Comunidad', audioSrc: '/audio/culture/ayllu.mp3' },
   { kichwa: 'Minga', meaning: 'Trabajo comunitario', audioSrc: '/audio/culture/minga.mp3' },
