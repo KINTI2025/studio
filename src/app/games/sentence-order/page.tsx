@@ -20,26 +20,26 @@ interface SentenceChallenge {
 }
 
 const sentenceChallenges: SentenceChallenge[] = [
-  // Lección 1: Greetings
+  // Lección 1: Saludos
   { id: 'greetings1', kichwaCorrect: 'Alli puncha', words: ['Alli', 'puncha'], shuffledWords: [], hint: 'Buen día.' },
   { id: 'greetings2', kichwaCorrect: 'Alli chishi', words: ['Alli', 'chishi'], shuffledWords: [], hint: 'Buenas tardes.' },
   { id: 'greetings3', kichwaCorrect: 'Alli tuta', words: ['Alli', 'tuta'], shuffledWords: [], hint: 'Buenas noches.' },
-  // Lección 2: Numbers
-  { id: 'numbers1', kichwaCorrect: 'Shuk', words: ['Shuk'], shuffledWords: [], hint: 'Uno.' },
-  { id: 'numbers2', kichwaCorrect: 'Ishkay', words: ['Ishkay'], shuffledWords: [], hint: 'Dos.' },
-  { id: 'numbers3', kichwaCorrect: 'Kimsa', words: ['Kimsa'], shuffledWords: [], hint: 'Tres.' },
-  // Lección 3: Animals
-  { id: 'animals1', kichwaCorrect: 'Llama', words: ['Llama'], shuffledWords: [], hint: 'Llama.' },
-  { id: 'animals2', kichwaCorrect: 'Alpaka', words: ['Alpaka'], shuffledWords: [], hint: 'Alpaca.' },
-  { id: 'animals3', kichwaCorrect: 'Kuntur', words: ['Kuntur'], shuffledWords: [], hint: 'Cóndor.' },
+  // Lección 2: Números
+  { id: 'numbers1', kichwaCorrect: 'Chunka shuk', words: ['Chunka', 'shuk'], shuffledWords: [], hint: 'Once.' },
+  { id: 'numbers2', kichwaCorrect: 'Chunka ishkay', words: ['Chunka', 'ishkay'], shuffledWords: [], hint: 'Doce.' },
+  { id: 'numbers3', kichwaCorrect: 'Ishkay chunka', words: ['Ishkay', 'chunka'], shuffledWords: [], hint: 'Veinte.' },
+  // Lección 3: Animales
+  { id: 'animals1', kichwaCorrect: 'Sacha runa', words: ['Sacha', 'runa'], shuffledWords: [], hint: 'Ser del bosque.' },
+  { id: 'animals2', kichwaCorrect: 'Chakra michi', words: ['Chakra', 'michi'], shuffledWords: [], hint: 'Gato montés.' },
+  { id: 'animals3', kichwaCorrect: 'Apuchin', words: ['Apuchin'], shuffledWords: [], hint: 'Espíritu del cóndor.' }, // Single word, but complex enough
   // Lección 4: Family
-  { id: 'family1', kichwaCorrect: 'Yaya', words: ['Yaya'], shuffledWords: [], hint: 'Papá.' },
-  { id: 'family2', kichwaCorrect: 'Mama', words: ['Mama'], shuffledWords: [], hint: 'Mamá.' },
-  { id: 'family3', kichwaCorrect: 'Wawa', words: ['Wawa'], shuffledWords: [], hint: 'Niño/a o bebé.' },
+  { id: 'family1', kichwaCorrect: 'Achik mama', words: ['Achik', 'mama'], shuffledWords: [], hint: 'Abuela.' },
+  { id: 'family2', kichwaCorrect: 'Hatun yaya', words: ['Hatun', 'yaya'], shuffledWords: [], hint: 'Abuelo.' },
+  { id: 'family3', kichwaCorrect: 'Warmi wawa', words: ['Warmi', 'wawa'], shuffledWords: [], hint: 'Niña.' },
   // Lección 5: Culture
-  { id: 'culture1', kichwaCorrect: 'Ayllu', words: ['Ayllu'], shuffledWords: [], hint: 'Comunidad.' },
-  { id: 'culture2', kichwaCorrect: 'Minga', words: ['Minga'], shuffledWords: [], hint: 'Trabajo comunitario.' },
-  { id: 'culture3', kichwaCorrect: 'Tinkuy', words: ['Tinkuy'], shuffledWords: [], hint: 'Encuentro o reunión.' },
+  { id: 'culture1', kichwaCorrect: 'Sumaq kawsay', words: ['Sumaq', 'kawsay'], shuffledWords: [], hint: 'Buen vivir.' },
+  { id: 'culture2', kichwaCorrect: 'Pacha mama', words: ['Pacha', 'mama'], shuffledWords: [], hint: 'Madre Tierra.' },
+  { id: 'culture3', kichwaCorrect: 'Pacha kuti', words: ['Pacha', 'kuti'], shuffledWords: [], hint: 'Cambio del mundo/ciclo.' },
 ];
 
 
@@ -250,3 +250,5 @@ export default function SentenceOrderPage() {
     </>
   );
 }
+
+    
